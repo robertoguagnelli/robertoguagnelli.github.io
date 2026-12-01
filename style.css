@@ -145,3 +145,9 @@ body:not(.case-page) #analysis,
 .career-logo-corona img{width:100%;height:auto}
 .career-roles{margin-left:142px}
 @media(max-width:720px){.career-employer{grid-template-columns:96px minmax(0,1fr)}.career-logo{width:96px;height:80px;padding:5px}.career-logo-ge img{width:144px}.career-logo-team img{width:70px;height:70px}.career-roles{margin-left:9px}}
+
+
+/* Keep the shared navigation sticky on every portfolio page, even with wide project media. */
+html, body { overflow-x: clip; overflow-y: visible; }
+body > .site-header { position: sticky; top: 0; z-index: 100; }
+body > .skip-link:focus { z-index: 101; }
