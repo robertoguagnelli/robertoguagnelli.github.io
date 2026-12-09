@@ -35,6 +35,20 @@
   .case-body .evidence-grid :is(img,svg) { height: auto; max-height: 320px; min-height: 0; }
   .case-body .case-section { scroll-margin-top: 8rem; }
 }
+/* The shared case stylesheet sets intrinsic image sizes with !important. */
+.case-body .evidence-grid article { justify-content: flex-start; }
+.case-body .evidence-grid figure { margin: 0; }
+.case-body .evidence-grid figure :is(img,svg) {
+  display: block; width: auto !important; height: auto !important;
+  max-width: 100% !important; max-height: min(205px, 26svh) !important;
+  padding: 0; margin-inline: auto;
+}
+.case-body .evidence-grid figure svg { width: min(100%, 400px) !important; }
+.case-body .evidence-grid article > p { margin-bottom: .65rem; line-height: 1.48; }
+.case-body .evidence-grid { align-items: start; row-gap: 2rem; }
+.case-body .aircraft-overview img { max-height: min(290px, 35svh) !important; }
+.case-body video.assembly-film { max-height: min(350px, 45svh) !important; }
+@media (max-width:700px), (max-height:650px) { .case-body .case-nav { position: static; } }
 </style></head>
 <body class="case-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
