@@ -1,15 +1,10 @@
-% General engineering CV. Claims sourced from the public portfolio, 21 Oct 2026.
-% Compile with pdflatex. One column, searchable text and explicit web links.
-\documentclass[10pt,a4paper]{article}
-\usepackage[utf8]{inputenc}
+\documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
-\usepackage{helvet}
-\renewcommand{\familydefault}{\sfdefault}
+\usepackage{mathptmx}
 \usepackage[left=14mm,right=14mm,top=12mm,bottom=12mm]{geometry}
-\usepackage{enumitem,xcolor,microtype}
+\usepackage{enumitem,xcolor}
 \usepackage[hidelinks]{hyperref}
-\input{glyphtounicode}
-\pdfgentounicode=1
+
 \definecolor{navy}{HTML}{153B57}
 \definecolor{muted}{HTML}{46545F}
 \hypersetup{pdftitle={Roberto Guagnelli Garcia - Mechanical and Aeronautical Engineering CV},pdfauthor={Roberto Guagnelli Garcia}}
@@ -18,73 +13,70 @@
 \setlength{\parskip}{0pt}
 \raggedright
 \hyphenpenalty=10000
-\setlist[itemize]{leftmargin=11pt,labelsep=4pt,topsep=2pt,itemsep=1.5pt,parsep=0pt,partopsep=0pt}
-\newcommand{\cvsection}[1]{\vspace{7pt}{\color{navy}\fontsize{10.6}{12}\selectfont\bfseries #1}\par\vspace{2pt}{\color{navy}\hrule height .5pt}\vspace{4pt}}
-\newcommand{\entry}[2]{\textbf{#1}\hfill{\small\color{muted}#2}\par}
-\newcommand{\role}[2]{{\small\textbf{#1}\hfill\color{muted}#2}\par}
+\setlist[itemize]{leftmargin=11pt,labelsep=4pt,topsep=2pt,itemsep=2.5pt,parsep=0pt,partopsep=0pt}
+\newcommand{\cvsection}[1]{\vspace{9pt}{\color{navy}\fontsize{10.6}{12}\selectfont\bfseries #1}\par\vspace{2pt}{\color{navy}\hrule height .5pt}\vspace{4pt}}
+\newcommand{\entry}[2]{\textbf{#1}\hfill{\fontsize{10}{11.5}\selectfont\color{muted}#2}\par}
+\newcommand{\role}[2]{{\fontsize{10}{11.5}\selectfont\textbf{#1}\hfill\color{muted}#2}\par}
 \begin{document}
+\fontsize{10.6}{12.3}\selectfont
 {\color{navy}\fontsize{22}{24}\selectfont\bfseries ROBERTO GUAGNELLI GARC\'IA}\par
-\vspace{3pt}
+\vspace{4pt}
 {\fontsize{11}{13}\selectfont\textbf{Mechanical Engineering Student \textbar{} Aeronautical Engineering Concentration}}\par
-\vspace{3pt}
-{\small Mechanical design \textbullet{} Systems integration \textbullet{} Manufacturing \& engineering analysis}\par
+\vspace{4pt}
+{\fontsize{10}{11.5}\selectfont Mechanical design \textbullet{} Systems integration \textbullet{} Manufacturing \& engineering analysis}\par
 \vspace{5pt}
-{\small \href{mailto:robguagnelli@gmail.com}{robguagnelli@gmail.com} \textbar{} Quer\'etaro, Mexico \textbar{} Open to relocation\par
+{\fontsize{10}{11.5}\selectfont \href{mailto:robguagnelli@gmail.com}{robguagnelli@gmail.com} \textbar{} Quer\'etaro, Mexico \textbar{} Open to relocation\par
 \href{https://robertoguagnelli.github.io/}{robertoguagnelli.github.io} \textbar{} \href{https://www.linkedin.com/in/roberto-guagnelli-garcia/}{linkedin.com/in/roberto-guagnelli-garcia}\par}
 \vspace{4pt}
-\textbf{EU work authorization}\par
-{\small Spanish citizen \textbullet{} English C2 \textbullet{} Certified SOLIDWORKS Professional (CSWP)}
+{\fontsize{10}{11.5}\selectfont \textbf{EU work authorization} (Spanish citizen) \textbullet{} English C2 \textbullet{} Certified SOLIDWORKS Professional (CSWP)}
 
 \cvsection{INDUSTRY EXPERIENCE}
 \entry{GE Aerospace}{Quer\'etaro, Mexico}
 \role{Designer Intern, Product Definition \textbar{} RISE}{Aug 2026 -- Present}
 \begin{itemize}
-\item Designed \textbf{70+ support brackets} and completed \textbf{20+ harness-routing revisions} in Siemens NX for manufacturable installations, tool access and maintainability.
-\item Resolved clearance and minimum bend-radius issues; prepared CAD models and drawings using established datums and tolerance tables within the NX / Teamcenter workflow.
-\item Collaborate with vibration-analysis teams in \textbf{Mexico and the United States}, incorporating fatigue and vibration requirements into support-hardware and routing iterations.
+\item Compared harness and bracket layouts in a Siemens NX trade study to resolve an installation conflict without extending the harness or violating clearance and bend-radius limits. \textbf{Senior engineers selected the proposed layout}, which I documented for the Design Review Board.
+\item Own the design of \textbf{two harness routes} for a low-speed turbine sensor and combustor thermocouples, including 3D models, drawings with GD\&T and technical documentation in Teamcenter.
+\item Designed brackets and revised \textbf{10+ harness routes} in coordination with stress and vibration engineers in Mexico and the United States.
 \end{itemize}
-\vspace{3pt}
+\vspace{4pt}
 \role{Lean Summer Experience Intern \textbar{} Integrated Performance \& Operability}{Jun -- Jul 2026}
 \begin{itemize}
-\item Developed planning tools, KPI dashboards and weekly reviews; meeting leaders recorded \textbf{approximately 20\% shorter meetings}. Built Python automations for repetitive tasks.
+\item Built visual planning tools and KPI dashboards that helped shorten meetings by \textbf{about 20\%}. Won the project competition as part of a \textbf{three-person team} in a program with 24 participants.
 \end{itemize}
-
 \cvsection{AIRCRAFT DESIGN, INTEGRATION \& LEADERSHIP}
 \entry{Borregos CEM AeroDesign \textbar{} Tecnol\'ogico de Monterrey}{Sep 2023 -- Present}
 \role{Engineering \& Leadership Advisor}{Sep 2026 -- Present}
-{\small Mentor the incoming Design Captain on design methods, technical reviews and cross-discipline integration.}\par
-\vspace{3pt}
+\begin{itemize}
+\item Mentor the incoming Design Captain and evaluate takeoff performance for the 2027 aircraft using a MATLAB/Simulink model that combines CFD data, propulsion limits and ground effect.
+\end{itemize}
+\vspace{4pt}
 \role{Design Captain / Engineering Coordinator}{Aug 2024 -- Sep 2026}
 \begin{itemize}
-\item Led \textbf{five designers} and coordinated interfaces across a \textbf{40+ member team}; modeled \textbf{300+ CAD parts per aircraft} in assemblies of 400+ components, from joints and landing gear to system installations.
-\item \textbf{Wingull:} Designed removable joints for a \textbf{4.2 m wing within a 1.2 m transport limit}; supported wing-load testing and integration of an aircraft that demonstrated payload-carrying flight.
-\item \textbf{Lat\'ias:} Built a \textbf{Python / XFLR5 longitudinal-dynamics model}; analyzed state-matrix eigenvalues and phugoid / short-period modes, then revised payload placement to recover modeled stability.
-\item Proposed and designed the Lat\'ias wing-load experiment to compare measured deflection with the structures team's prediction; coordinated aircraft integration through payload-carrying flight.
+\item Led \textbf{five designers} and coordinated mechanical interfaces across a \textbf{40+ member team}. Modeled \textbf{300+ CAD parts per aircraft} in assemblies of over 400 components.
+\item \href{https://robertoguagnelli.github.io/projects/wingull.html}{\textbf{Wingull:}} Designed removable joints for a 4.2 m wing to fit a 1.2 m transport limit. The aircraft flew with \textbf{4 kg of payload} and the team placed \textbf{2nd overall at SAE Aero Design West 2025}.
+\item \textbf{Lat\'ias:} Analyzed phugoid and short-period modes in Python and XFLR5. Revised payload placement to restore predicted longitudinal stability and designed a wing test to compare measured and predicted deflection.
 \end{itemize}
-\vspace{3pt}
+\vspace{4pt}
 \role{Manufacturing Coordinator \textbar{} Hyperion}{Sep 2023 -- Aug 2024}
 \begin{itemize}
-\item Coordinated \textbf{eight builders}; designed and built a spring-loaded aluminum nose gear and fitted the carbon-fiber fuselage skin. Team placed \textbf{2nd overall, SAE Aero Design M\'exico 2024}.
+\item Led eight builders, designed and built a spring-loaded aluminum nose gear and fitted the carbon-fiber fuselage skin. The team placed \textbf{2nd overall at SAE Aero Design M\'exico 2024}.
 \end{itemize}
-
 \cvsection{SELECTED TECHNICAL PROJECTS}
 \begin{itemize}
-\item \href{https://robertoguagnelli.github.io/projects/wing-cfd.html}{\textbf{Wing aerodynamics:}} Developed steady / transient \textbf{ANSYS Fluent} simulations with SST $k$--$\omega$, mesh refinement and XFLR5 comparisons to inform wing-incidence and tip-design decisions.
-\item \href{https://robertoguagnelli.github.io/projects/bic-cutter.html}{\textbf{BIC extrusion cutter \textbar{} Team project:}} Contributed to a manufactured, instrumented prototype integrating a Geneva mechanism, gear train, feeder and cutter through a single motor drive.
-\item \href{https://robertoguagnelli.github.io/projects/extruder-failure.html}{\textbf{Extruder failure investigation \textbar{} Team project:}} Combined hardness, metallography, SEM / EDS evidence and torsional calculations to assess a fractured H13 screw and competing failure hypotheses.
+\item \href{https://robertoguagnelli.github.io/projects/zephyr.html}{\textbf{ZEPHYR \textbar{} VTOL delivery aircraft:}} Proposed the aircraft configuration, designed a 2 m wing and used topology optimization to redesign the wing-to-boom fitting. Calculated servo torque from hinge moments and identified a torque shortfall in the proposed aileron servo.
+\item \href{https://robertoguagnelli.github.io/projects/wing-cfd.html}{\textbf{Wing aerodynamics:}} Compared steady and transient ANSYS Fluent simulations with XFLR5 predictions to select wing incidence and assess wingtip designs. Checked sensitivity to mesh refinement.
+\item \href{https://robertoguagnelli.github.io/projects/extruder-failure.html}{\textbf{Extruder failure investigation:}} Combined hardness tests, metallography, SEM/EDS and torsional calculations to evaluate competing explanations for fracture of an H13 steel screw.
 \end{itemize}
-
 \cvsection{ADDITIONAL PROFESSIONAL EXPERIENCE}
-\href{https://robertoguagnelli.github.io/projects/interactive-3d.html}{\textbf{3D asset production \& interactive development}} \textbar{} Razzleberries and independent collaborations\par
-Created \textbf{100+ Hello Kitty models and textures} to brand guidelines and \textbf{25+ Bloodborne models / variants}; developed creature behaviors and animation controllers for other Minecraft projects.
-
+\href{https://robertoguagnelli.github.io/projects/interactive-3d.html}{\textbf{3D asset production \textbar{} Razzleberries and independent collaborations}}\par
+Created 100+ Hello Kitty models and textures to brand guidelines and 25+ Bloodborne models and variants.\par
 \cvsection{EDUCATION \& TECHNICAL SKILLS}
-\entry{B.S. Mechanical Engineering \textbar{} Tecnol\'ogico de Monterrey}{}
-Campus Estado de M\'exico \textbar{} Aeronautical Engineering concentration \textbar{} \textbf{91/100 average}\par
-\vspace{3pt}
-{\small
-\textbf{CAD \& engineering:} Siemens NX, Teamcenter, SOLIDWORKS (CSWP), engineering drawings, mechanical interfaces.\par
-\textbf{Analysis \& programming:} ANSYS Fluent, XFLR5, Python; CFD, flight dynamics, process automation.\par
-\textbf{Manufacturing:} Composite fabrication, 3D printing, laser cutting, assembly and physical-test support.\par
+\entry{B.S. Mechanical Engineering \textbar{} Tecnol\'ogico de Monterrey}{91/100 average}
+Campus Estado de M\'exico \textbar{} Aeronautical Engineering concentration\par
+\vspace{4pt}
+{\fontsize{10}{11.5}\selectfont
+\textbf{Design:} Siemens NX, Teamcenter, SOLIDWORKS (CSWP), GD\&T, engineering drawings, mechanical interfaces.\par
+\textbf{Analysis:} ANSYS Fluent, ANSYS Mechanical, MATLAB, Simulink, Python, XFLR5, AVL, CFD and flight dynamics.\par
+\textbf{Manufacturing:} Composite fabrication, 3D printing, laser cutting, assembly and physical testing.\par
 \textbf{Languages:} Spanish (native), English (C2), German (A2).}
 \end{document}
