@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZEPHYR | VTOL Aircraft Integration | Roberto Guagnelli</title>
 <meta name="description" content="Designing and assembling a modular VTOL airframe, from component layout to the first lift-off.">
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portfolio-refinement.css"><link rel="stylesheet" href="zephyr-case.css?v=2"></head>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portfolio-refinement.css"><link rel="stylesheet" href="zephyr-case.css?v=3"></head>
 <body class="case-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container nav-container">
@@ -19,7 +19,7 @@
 <p><b>Roberto Guagnelli · Aircraft configuration, stability and mechanical design</b></p>
 <p>I proposed the configuration, developed the theoretical design and translated the aircraft geometry into CAD. Our team’s challenge was to combine vertical takeoff, wing-borne cruise and winch delivery of a 3 kg package.</p>
 </div>
-<figure><img alt="The assembled prototype with four vertical lift motors and a rear cruise propeller." src="../images/zephyr/prototype.webp"><figcaption>The assembled prototype with four vertical lift motors and a rear cruise propeller.</figcaption></figure></header><nav aria-label="Project sections"><a href="#airframe">Configuration</a><a href="#stability">Stability</a><a href="#structure">Mechanical design</a><a href="#control">Controls</a><a href="#build">Assembly</a><a href="#testing">Testing</a></nav><section id="airframe"><div>
+<figure><img alt="The assembled prototype with four vertical lift motors and a rear cruise propeller." src="../images/zephyr/prototype.webp"><figcaption>The assembled prototype with four vertical lift motors and a rear cruise propeller.</figcaption></figure></header><nav aria-label="Project sections"><a href="#airframe">Configuration</a><a href="#stability">Stability</a><a href="#structure">Mechanical design</a><a href="#fitting">Wing–boom fitting</a><a href="#control">Controls</a><a href="#build">Assembly</a><a href="#testing">Testing</a></nav><section id="airframe"><div>
 <h2>One configuration for three phases of flight</h2>
 <p>I designed a 2 m NACA 4412 wing with a constant-chord center section to attach the fuselage and twin booms. The outer panels taper from 444 to 200 mm. The booms carry the lift motors and connect the wing to the required A-tail. During delivery, the rotors must support the aircraft and its suspended payload.</p>
 </div>
@@ -47,13 +47,38 @@
 </div>
 <p id="cadcaption" aria-live="polite">The fuselage rises into the wing. Rotate the model to follow the removable joint through the assembly sequence.</p>
 </div>
-<h3>The wing–boom fitting</h3>
-<p>I carried out the full generative design study in Fusion 360. The fitting transfers landing gear and motor-boom loads into the wing. I defined the interfaces to preserve, the constraints and the applied loads, then minimized mass with a target safety factor of 2.</p>
+</section>
+<section id="fitting">
+<div class="grid">
+<div><div class="k">Generative design · Fusion 360</div>
+<h2>The wing–boom fitting</h2>
+<p>I designed the fitting that transfers loads from the landing gear and the boom carrying two lift motors into the wing. I preserved the wing profile and mounting interfaces, then used generative design to minimize mass with a target safety factor of 2.</p>
+<strong class="saving">78.7% lighter</strong>
+<small>Calculated mass reduction over 30 iterations in PA 12 nylon.</small></div>
+<div class="viewer"><div class="fitrow"><b id="status">Loading geometry…</b><output id="val">100%</output></div>
+<canvas id="view" aria-label="Wing–boom fitting. Drag to rotate."></canvas>
+<input aria-label="Material removal animation" type="range" id="bar" min="0" max="100" step="2" value="100">
+<div class="fitrow"><button id="play">Play</button><button id="reset">Final view</button><span>Drag to rotate</span></div>
+<small>The slider tracks a visual reconstruction of material removal. The percentage shows animation progress.</small></div>
+<figure id="fitFallback" hidden><img src="../images/zephyr/coupling-after.webp" alt="Fitting with integrated mounting points"><figcaption>Final fitting geometry</figcaption></figure></div>
+<h3>From initial volume to printed part</h3>
+<div class="fitsteps">
+<figure><img loading="lazy" src="../images/zephyr/fitting-initial.webp" alt="Solid starting volume in Fusion 360"><figcaption><b>2,624 g</b>Initial volume · PA 12</figcaption></figure>
+<figure><img loading="lazy" src="../images/zephyr/fitting-optimized.webp" alt="Optimized ribs linking the mounting points"><figcaption><b>559 g</b>Iteration 30 · PA 12</figcaption></figure>
+<figure><img loading="lazy" src="../images/zephyr/fitting-printed.webp" alt="Physical PETG fitting in cross section"><figcaption><b>300 g</b>Printed PETG · Two walls, 5% infill</figcaption></figure>
+</div>
+<p class="fitnote">The optimization removed 2,065 g from the nylon model. The printed part uses a different material and internal structure, so its strength requires separate verification.</p>
+<details><summary>Design constraints, load case and simulation results</summary>
+<div class="grid"><div><h3>Boundary conditions</h3>
+<p>I applied +40 N and +20 N along Y to two cylindrical faces, −10 N and +10 N along Y to opposing sides, and 10 N normal to a bushing end. I applied +1 N·mm about Z to each of two faces. The model used one fixed constraint and two pin supports with gravity disabled.</p></div>
+<div><h3>PA 12 simulation</h3>
+<p>For PA 603-CF, I specified a Z+ build direction, a 45° overhang angle and a minimum thickness of 1 mm.</p>
+<table><tr><th>Peak von Mises stress</th><td>0.047 MPa</td></tr><tr><th>Maximum displacement</th><td>0.01 mm</td></tr><tr><th>Minimum safety factor for this load case</th><td>549.8</td></tr></table></div></div>
 <div class="grid">
 <figure><img alt="Initial ribbed fitting." src="../images/zephyr/coupling-before.webp" loading="lazy"><figcaption>Initial ribbed fitting.</figcaption></figure><figure><img alt="Revised geometry with integrated attachment points." src="../images/zephyr/coupling-after.webp" loading="lazy"><figcaption>Revised geometry with integrated attachment points.</figcaption></figure>
 </div>
-<p><b>78.7% lower calculated mass.</b> Over 30 iterations, the nylon model went from 2.624 kg to 559 g. The printed PETG part weighed 300 g with two perimeters and 5% infill. Its material and internal structure require separate structural verification.</p>
-<small>Final engineering report · pp. 51–52</small></section>
+
+<small>Final engineering report · pp. 51–52</small></details></section>
 <section id="control"><h2>From control-surface loads to servo torque</h2>
 <p>I sized the ailerons and A-tail ruddervators, calculated their hinge moments and converted them to pushrod forces and servo torque using the effective linkage arms at each deflection.</p>
 <div class="grid">
@@ -74,4 +99,4 @@
 </div>
 <small>The thrust calculation uses the 7.870 kg unloaded mass in the final report (p. 79). The earlier technical presentation reported 7.5 kg.</small></section><figure id="concentration-class" style="margin:1.5rem auto;text-align:center"><a href="../images/zephyr/concentration-class.webp"><img src="../images/zephyr/concentration-class.webp" width="1280" height="960" loading="lazy" decoding="async" alt="The aeronautical concentration class gathered around two aircraft prototypes in the workshop"></a><figcaption>Our aeronautical concentration class with the aircraft prototypes, 2026.</figcaption></figure>
 <div class="next-project"><a href="wingull.html">Explore Wingull →</a><a href="../index.html#projects">All aircraft</a></div></main>
-<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer><script defer src="zephyr-cad.js?v=2"></script></body></html>
+<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer><script defer src="zephyr-cad.js?v=2"></script><script defer src="zephyr-fitting.js"></script></body></html>

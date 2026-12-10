@@ -55,3 +55,34 @@
   margin: 10px auto;
 }
 .cadbox > [hidden] { display: none !important; }
+
+#fitting .saving {display:block;color:#185a72;font-size:2rem;line-height:1.2}
+#fitting .viewer {background:#152532;color:white;border-radius:9px;padding:14px;min-width:0}
+#fitting .viewer small {display:block;color:#d0dfe8;margin-top:10px}
+#fitting .fitrow {display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:14px}
+#fitting canvas {display:block;width:100%;height:clamp(170px,17vw,215px);touch-action:none;cursor:grab}
+#fitting input {width:100%;margin:8px 0 13px;accent-color:#8adccc}
+#fitting button {font:inherit;background:#213a50;border:1px solid #8199ae;border-radius:6px;padding:7px 12px;color:white;cursor:pointer}
+#fitting button:hover {background:#345670}
+.fitsteps {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#fitting figure {margin:0}
+#fitting figure img {display:block;width:100%;height:clamp(132px,14vw,180px);object-fit:contain;background:#323e4c;border-radius:7px}
+#fitting .fitsteps figure:last-child img {object-fit:cover}
+.fitsteps b {display:block;font-size:1.25rem;color:#163651}
+#fitting .fitnote {margin:16px 0;padding:12px 16px;background:#edf4f6;border-left:3px solid #396e80;max-width:none;font-size:.95rem}
+#fitting summary {cursor:pointer;color:#224e6c;font-weight:650}
+#fitting table {width:100%;font-size:.9rem;border-collapse:collapse}
+#fitting td,#fitting th {padding:6px 0;border-bottom:1px solid #cedae3}
+#fitting th {text-align:left;font-weight:400}
+#fitting td {text-align:right;white-space:nowrap;font-weight:650}
+#fitting details .grid {margin-bottom:15px}
+#fitting details figure img {background:white}
+@media(max-width:760px){
+ #fitting .grid,.fitsteps {grid-template-columns:1fr;gap:14px}
+ #fitting .fitsteps figure {display:grid;grid-template-columns:46% 1fr;gap:12px;align-items:center}
+ #fitting .fitsteps img {height:clamp(95px,26vw,145px)}
+ #fitting button {padding:7px}
+ #fitting .fitrow {font-size:13px}
+}
+
+@media(min-width:761px){#fitting .fitsteps figcaption{text-align:center}}
