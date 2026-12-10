@@ -23,7 +23,7 @@
 @media(max-width:720px){.home-page .selected-grid{grid-template-columns:1fr;gap:18px}.home-page .selected-case{grid-template-columns:42% minmax(0,1fr)}.home-page .case-thumbnail{position:relative;align-self:stretch;height:auto;min-height:180px;padding:0;overflow:hidden;clip-path:polygon(0 0,100% 0,82% 100%,0 100%)}.home-page .case-thumbnail img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}.home-page .selected-copy{padding:18px}.home-page .selected-copy .case-evidence{margin-top:10px;padding-top:10px}}
 @media(max-width:360px){.home-page .selected-copy{padding:14px}}
 
-/* Balanced five-card gallery, with thumbnails sized to their content. */
+/* Three engineering projects and a full-width interactive 3D feature. */
 .home-page .mechanical-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
 .home-page .mechanical-case{grid-column:span 2;display:flex;flex-direction:column;min-width:0}
 .home-page .mechanical-case:nth-child(n+4){grid-column:span 3;display:grid;grid-template-columns:42% minmax(0,1fr);column-gap:20px;align-content:center}
@@ -93,10 +93,25 @@
  .home-page .mechanical-case[href="projects/wing-cfd.html"] .mechanical-image img{object-position:83% 50%}
  .home-page .mechanical-case[href="projects/bic-cutter.html"] .mechanical-image img{object-position:18% 50%}
  .home-page .mechanical-case[href="projects/extruder-failure.html"] .mechanical-image img{object-position:0% 50%}
- .home-page .mechanical-case[href="projects/atmospheric-water.html"] .mechanical-image img{object-position:55% 50%}
  .home-page .mechanical-case[href="projects/interactive-3d.html"] .mechanical-image img{object-position:18% 50%}
  .home-page .career-expanded figure img{box-sizing:border-box;padding-right:6%;clip-path:polygon(0 0,100% 0,94% 100%,0 100%)}
  .home-page .personal-photo img{aspect-ratio:1;object-fit:cover;object-position:46% 0%}
+}
+
+/* Give the interactive 3D portfolio the entire second row. */
+@media(min-width:721px){
+ .home-page .mechanical-case#interactive-3d{grid-column:1/-1;grid-template-columns:65% minmax(0,1fr);column-gap:32px;align-content:center;align-items:center}
+ .home-page .mechanical-case#interactive-3d .mechanical-image{height:auto;aspect-ratio:1600/651;margin:0;align-self:center}
+ .home-page .mechanical-case#interactive-3d .mechanical-image img{object-fit:contain}
+ .home-page .mechanical-case#interactive-3d>.case-discipline{align-self:end}
+ .home-page .mechanical-case#interactive-3d>p:not(.case-discipline){align-self:start}
+ .home-page .mechanical-case#interactive-3d h3{font-size:1.4rem}
+}
+@media(max-width:720px){
+ .home-page .mechanical-case#interactive-3d{grid-column:1/-1;grid-template-columns:1fr}
+ .home-page .mechanical-case#interactive-3d .mechanical-image{grid-column:1;grid-row:auto;min-height:0;height:auto;aspect-ratio:1600/651;clip-path:none}
+ .home-page .mechanical-case#interactive-3d .mechanical-image img{object-fit:contain;object-position:center}
+ .home-page .mechanical-case#interactive-3d>p,.home-page .mechanical-case#interactive-3d>h3{grid-column:1}
 }
 </style>
 </head>
@@ -154,10 +169,10 @@
 </div></section>
 
 <section class="section mechanical-section" id="additional"><div class="container">
-<div class="section-heading"><div><p class="eyebrow">03 / MORE PROJECTS</p><h2>More projects.</h2></div><p>Analysis, mechanisms, materials, thermal systems and interactive 3D.</p></div>
+<div class="section-heading"><div><p class="eyebrow">03 / MORE PROJECTS</p><h2>More projects.</h2></div><p>Analysis, mechanisms, materials and interactive 3D.</p></div>
 <div class="mechanical-grid"><a class="mechanical-case" href="projects/wing-cfd.html" id="wing-aerodynamics"><div class="mechanical-image"><img src="images/wing-cfd/flow-poster.webp" width="1000" height="432" loading="lazy" decoding="async" alt="Transient CFD visualization of flow around a wing"></div><p class="case-discipline">CFD &amp; aerodynamics</p><h3>Wing aerodynamics <span aria-hidden="true">↗</span></h3><p>Fluent analysis informed wing incidence, tip treatment and takeoff-model assumptions.</p></a><a class="mechanical-case" href="projects/bic-cutter.html"><div class="mechanical-image"><img src="images/engineering/bic-prototype-hero.webp" alt="Manufactured BIC cutting prototype showing its motor and gear train" loading="lazy" decoding="async"></div><p class="case-discipline">Mechanisms &amp; manufacturing</p><h3>BIC extrusion cutter <span aria-hidden="true">↗</span></h3><p>An industrial cutting problem developed into a working, instrumented prototype.</p></a>
 <a class="mechanical-case" href="projects/extruder-failure.html"><div class="mechanical-image"><img src="images/engineering/screw-investigation-hero.webp" alt="Microscopy of the fractured extruder screw" loading="lazy" decoding="async"></div><p class="case-discipline">Materials &amp; investigation</p><h3>Extruder failure analysis <span aria-hidden="true">↗</span></h3><p>Fracture evidence, microscopy and stress calculations used to evaluate failure hypotheses.</p></a>
-<a class="mechanical-case" href="projects/atmospheric-water.html"><div class="mechanical-image"><img src="images/engineering/water-cover.webp" alt="Conceptual atmospheric water generation system" loading="lazy" decoding="async"></div><p class="case-discipline">Thermodynamics &amp; thermal design</p><h3>Atmospheric water generation <span aria-hidden="true">↗</span></h3><p>A conceptual refrigeration system sized for water production in two climates.</p></a><a class="mechanical-case" href="projects/interactive-3d.html" id="interactive-3d"><div class="mechanical-image"><img src="images/interactive-3d/bloodborne-showcase.webp" width="1600" height="651" loading="lazy" decoding="async" alt="Bloodborne-inspired character models created by Roberto Guagnelli"></div><p class="case-discipline">Professional digital production</p><h3>Interactive 3D &amp; games <span aria-hidden="true">↗</span></h3><p>100+ Hello Kitty assets and 25+ Bloodborne models &amp; variants; animation and game behaviors.</p></a></div>
+<a class="mechanical-case" href="projects/interactive-3d.html" id="interactive-3d"><div class="mechanical-image"><img src="images/interactive-3d/bloodborne-showcase.webp" width="1600" height="651" loading="lazy" decoding="async" alt="Bloodborne-inspired character models created by Roberto Guagnelli"></div><p class="case-discipline">Professional digital production</p><h3>Interactive 3D &amp; games <span aria-hidden="true">↗</span></h3><p>100+ Hello Kitty assets and 25+ Bloodborne models &amp; variants; animation and game behaviors.</p></a></div>
 </div></section>
 
 
