@@ -48,3 +48,10 @@
   .cadbox canvas { height: 205px; }
   .cadbox button { font-size: 13px; }
 }
+.cadbox > :is(img, video) {
+  width: 100%;
+  height: clamp(185px, 27vw, 310px);
+  object-fit: contain;
+  margin: 10px auto;
+}
+.cadbox > [hidden] { display: none !important; }

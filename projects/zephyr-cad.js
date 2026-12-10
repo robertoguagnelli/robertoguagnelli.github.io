@@ -305,8 +305,45 @@ async function initializeViewer() {
 const viewerObserver = new IntersectionObserver(entries => {
   if (!entries.some(entry => entry.isIntersecting)) return;
   viewerObserver.disconnect();
-  initializeViewer().catch(() => {
-    document.querySelector('.cadbox').hidden = true;
+  initializeViewer().catch(error => {
+    console.warn('Using pre-rendered CAD views', error.message);
+    showRenderedViews();
   });
 }, {rootMargin:'320px'});
 viewerObserver.observe(document.querySelector('.cadbox'));
+
+function showRenderedViews() {
+  const panel = document.querySelector('.cadbox');
+  const caption = panel.querySelector('#cadcaption');
+  const video = document.createElement('video');
+  video.src = '../images/zephyr/joint-motion.mp4';
+  video.poster = '../images/zephyr/joint-open.webp';
+  video.setAttribute('aria-label', 'Fuselage moving into the center wing joint');
+  video.playsInline = true;
+  video.controls = true;
+  video.muted = true;
+  video.loop = true;
+
+  const cutaway = new Image();
+  cutaway.src = '../images/zephyr/winch-cutaway.webp';
+  cutaway.alt = 'Winch and drum highlighted in the transparent fuselage';
+  const buttons = panel.querySelectorAll('[data-view]');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  panel.querySelector('.cadtools').remove();
+  panel.querySelector('canvas').replaceWith(video, cutaway);
+
+  function selectView(button) {
+    const inside = button.dataset.view === '7';
+    for (const choice of buttons) choice.setAttribute('aria-pressed', choice === button);
+    video.hidden = inside;
+    cutaway.hidden = !inside;
+    caption.textContent = inside
+      ? 'The transparent shell reveals the winch installation. I designed its mount in CAD and contributed to the winch concept.'
+      : 'The fuselage rises into the wing. The blue fittings show how the removable joint aligns.';
+    if (inside) video.pause();
+    else if (!reducedMotion) video.play().catch(() => { video.controls = true; });
+  }
+
+  for (const button of buttons) button.onclick = () => selectView(button);
+  selectView(panel.querySelector('[aria-pressed="true"]'));
+}
