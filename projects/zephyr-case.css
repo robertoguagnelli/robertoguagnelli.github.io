@@ -1,0 +1,50 @@
+.zephyr { padding-block: 22px; max-width: 1120px; }
+.zephyr > .back-link { color: #34576a; margin: 0 0 4px; }
+.zephyr header, .zephyr .grid, .zephyr .tests, .zephyr #airframe, .zephyr #build {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 22px;
+}
+.zephyr header { padding: 18px 0; }
+.zephyr section { padding: 26px 0; border-bottom: 1px solid #cedae3; scroll-margin-top: 108px; }
+.zephyr h1 { font-size: clamp(48px, 6vw, 80px); margin: 8px 0; }
+.zephyr h2 { font-size: clamp(24px, 2.5vw, 34px); line-height: 1.15; margin: 0 0 12px; }
+.zephyr h3 { font-size: 22px; margin: 18px 0 8px; }
+.zephyr p { margin: 8px 0 14px; line-height: 1.52; max-width: 85ch; }
+.zephyr .k, .zephyr small, .zephyr figcaption { font-size: .82rem; line-height: 1.4; color: #395468; }
+.zephyr .k { font-weight: 650; letter-spacing: .07em; text-transform: uppercase; }
+.zephyr figcaption { margin-top: 7px; }
+.zephyr figure img { max-height: 195px!important; }
+.zephyr header figure img { max-height: 305px!important; width: 100%!important; object-fit: cover!important; }
+.zephyr #structure figure img { max-height: 155px!important; }
+.zephyr #concentration-class img { max-height: 330px!important; }
+.zephyr nav { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 12px 0; border-block: 1px solid #cddae3; }
+.zephyr nav a { color: #234d68; font-size: .94rem; text-decoration: underline; text-underline-offset: 4px; }
+.zephyr #stability .grid { grid-template-columns: 1fr 1.6fr; }
+.zephyr #control .grid { padding: 16px; background: #edf4f6; border-left: 3px solid #396e80; align-items: start; }
+.zephyr .metric { display: block; font-size: 1.7rem; color: #245665; }
+.zephyr #build video { width: 100%; max-height: 280px; }
+.zephyr .tests { align-items: start; margin: 12px 0; }
+.zephyr .tests article { display: grid; grid-template-columns: 30% 1fr; gap: 14px; }
+.zephyr .tests video { width: 100%; max-height: 230px; background: #152b34; }
+.zephyr .tests p { margin: 0; font-size: .95rem; }
+.cadbox { background: #eaf0f4; border-radius: 8px; padding: 18px 20px; margin: 18px 0; }
+.cadbox h3 { margin: 0 0 10px; }
+.cadbox button { font: inherit; font-size: 14px; cursor: pointer; border: 1px solid #698197; background: white; color: #1b374e; border-radius: 5px; padding: 7px 10px; }
+.scenes, .cadtools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.scenes [aria-pressed=true] { background: #183e5e; color: white; }
+.cadtools span { font-size: 13px; color: #345265; margin-right: auto; }
+.cadbox canvas { display: block; width: 100%; height: clamp(220px,24vw,290px); touch-action: none; cursor: grab; background: radial-gradient(ellipse,#fff,#eaf0f4 75%); }
+.cadbox p { font-size: 14px; margin: 9px 0 0; }
+@media(max-width: 720px) {
+  .zephyr header, .zephyr #airframe, .zephyr #stability .grid, .zephyr #build, .zephyr .tests { grid-template-columns: 1fr; gap: 14px; }
+  .zephyr header figure img { max-height: 205px!important; }
+  .zephyr #structure figure img { max-height: 110px!important; }
+  .zephyr .tests video { max-height: 180px; }
+  .zephyr .metric { font-size: 1.24rem; }
+  .zephyr section { padding: 20px 0; }
+  .cadbox { padding: 12px; }
+  .cadbox canvas { height: 205px; }
+  .cadbox button { font-size: 13px; }
+}

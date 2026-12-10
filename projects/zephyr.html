@@ -2,40 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZEPHYR | VTOL Aircraft Integration | Roberto Guagnelli</title>
 <meta name="description" content="Designing and assembling a modular VTOL airframe, from component layout to the first lift-off.">
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portfolio-refinement.css"><style>
-.case-body .case-section { scroll-margin-top: 8rem; }
-.case-body .evidence-grid {
-  display: grid; grid-template-columns: repeat(2,minmax(0,1fr));
-  gap: 0 clamp(1.25rem,2.6vw,2.5rem); margin: 1rem 0;
-}
-.case-body .evidence-grid article {
-  display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr);
-  align-items: center; gap: 1rem; padding: 1.2rem 0;
-  border-top: 1px solid #d5dee6;
-}
-.case-body .evidence-grid h3 { margin: 0 0 .4rem; line-height: 1.2; }
-.case-body .evidence-grid p { margin: 0; line-height: 1.48; max-width: 52ch; }
-.case-body .evidence-grid figure { margin: 0; min-width: 0; }
-.evidence-grid figure a { display: block; }
-.case-body .evidence-grid figure :is(img,svg) {
-  display: block; width: 100% !important; height: auto !important;
-  max-height: min(290px,38svh) !important; object-fit: contain; margin: 0 auto;
-}
-.case-body .evidence-grid figcaption { text-align: center; font-size: .8rem; margin: .3rem 0 0; }
-.case-body #control article:first-child { grid-column: 1 / -1; grid-template-columns: 1fr 1.15fr; }
-.case-body #control article:first-child figure { max-width: 600px; }
-.case-body .film-row { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.45fr); gap: 1.5rem; align-items: center; border-top: 1px solid #d5dee6; padding-top: 1.2rem; }
-.film-row h3 { margin: 0; }
-.case-body video.assembly-film { width: 100%; max-height: min(370px,48svh) !important; }
-.case-body .aircraft-overview img { max-height: min(320px,39svh) !important; }
-.case-nav { flex-wrap: wrap; }
-@media(max-width:1100px) { .case-body .evidence-grid { grid-template-columns: 1fr; } }
-@media(max-width:650px) {
-  .case-body .evidence-grid article,.case-body #control article:first-child,.case-body .film-row { grid-template-columns:1fr; gap:.65rem; }
-  .case-body .evidence-grid figure :is(img,svg) { max-height:min(250px,32svh) !important; }
-}
-@media(max-width:700px),(max-height:650px) { .case-body .case-nav { position:static; } }
-</style></head>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portfolio-refinement.css"><link rel="stylesheet" href="zephyr-case.css"></head>
 <body class="case-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container nav-container">
@@ -44,27 +11,67 @@
 </div>
 </header>
 
-<main id="main"><section class="hero case-hero"><div class="container">
-<a class="back-link" href="../index.html#projects">← All aircraft</a><p class="eyebrow">Aeronautas · 2026 · VTOL delivery aircraft</p>
-<h1>ZEPHYR</h1><h2>A modular airframe for vertical lift and wing-borne cruise.</h2>
-<p class="hero-text">I designed the aircraft layout and the removable connection between the fuselage and the main wing structure, then coordinated the build through final assembly.</p>
-<p class="role">Aircraft design, stability &amp; assembly coordination</p></div></section>
-<div class="container case-body"><div class="metrics"><div><strong>2.00 m</strong><span>Wingspan</span></div><div><strong>7.870 kg</strong><span>Measured mass without payload</span></div><div><strong>4</strong><span>Vertical lift motors</span></div></div>
-<figure class="aircraft-overview"><img src="../images/zephyr/aircraft.webp" alt="Assembled ZEPHYR on grass, with its wing, twin booms and tail visible" style="width:100%;height:auto"><figcaption>The assembled prototype before testing.</figcaption></figure>
-<nav class="case-nav" aria-label="Project sections"><a href="#airframe">Design</a><a href="#structure">Structure</a><a href="#control">Controls</a><a href="#build">Assembly</a><a href="#testing">Testing</a></nav>
-<section class="case-section" id="airframe"><p class="eyebrow">Aircraft design</p><h2>From mission concept to wing and fuselage geometry</h2><div class="evidence-grid"><article><div class="evidence-copy"><h3>Theoretical design</h3><p>I developed the aircraft concept around two flight regimes: vertical lift for takeoff and landing, and wing-borne cruise. The concept model shows how the lift rotors, wing and A-tail share one airframe.</p></div><figure><a href="../images/zephyr/concept.webp"><img loading="lazy" decoding="async" src="../images/zephyr/concept.webp" alt="Early aircraft configuration with lift rotors and A-tail"></a><figcaption>Fig. 5.1.1</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Aircraft CAD</h3><p>I translated the concept into an overall CAD assembly. The plan view let me check the wing outline and propulsion layout together. Teammates developed the internal fuselage structure and the landing gear.</p></div><figure><a href="../images/zephyr/cad.webp"><img loading="lazy" decoding="async" src="../images/zephyr/cad.webp" alt="Plan view of the ZEPHYR CAD assembly"></a><figcaption>Fig. 5.12.1</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Fuselage exterior</h3><p>I shaped the nose, outer shell and aft taper around the required component space. The isolated CAD view shows the geometry I designed before integration with the wing.</p></div><figure><a href="../images/zephyr/body.webp"><img loading="lazy" decoding="async" src="../images/zephyr/body.webp" alt="Isolated CAD model of the fuselage shell"></a><figcaption>Fig. 5.3.1</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Component layout</h3><p>I arranged the onboard components within the fuselage. This installed-layout view records how the equipment was packaged inside the available envelope.</p></div><figure><a href="../images/zephyr/layout.webp"><img loading="lazy" decoding="async" src="../images/zephyr/layout.webp" alt="Top view of the installed equipment arrangement"></a><figcaption>Fig. 10.5.1</figcaption></figure></article></div></section>
-<section class="case-section" id="structure"><p class="eyebrow">Structure & materials</p><h2>Carrying loads across a modular airframe</h2><div class="evidence-grid"><article><div class="evidence-copy"><h3>Material selection</h3><p>I selected materials by function: a lightweight foam core for the wing, carbon-fiber tubes for the spars and fiberglass cloth for the fuselage shell. The exposed wing section shows the skin and core together.</p></div><figure><a href="../images/zephyr/materials.webp"><img loading="lazy" decoding="async" src="../images/zephyr/materials.webp" alt="Physical wing section showing skin and foam core"></a><figcaption>Expo presentation</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Carbon-fiber tube structure</h3><p>I designed the tube structure that carries wing loads. The project compared the spar’s predicted tip deflection in cruise and hover with an independent beam calculation. Both calculations predicted greater bending in cruise.</p></div><figure><svg viewBox="0 0 440 216" role="img" aria-label="Predicted spar tip deflection in millimeters. Cruise: finite element 37.4, beam theory 36.6. Hover: finite element 21.9, beam theory 21.5." xmlns="http://www.w3.org/2000/svg"><rect width="440" height="216" fill="#f5f8fb"/><g fill="#152e48" font-family="system-ui" font-size="15"><text x="15" y="28">Predicted tip deflection (mm)</text><text x="15" y="73">Cruise</text><text x="15" y="143">Hover</text><text x="305" y="68">37.4</text><text x="301" y="91">36.6</text><text x="211" y="138">21.9</text><text x="209" y="161">21.5</text><text x="39" y="198">Finite element model</text><text x="253" y="198">Beam theory</text></g><path fill="#254e71" d="M75 53h224v17H75z M75 123h131v17H75z M15 185h16v14H15z"/><path fill="#86acbb" d="M75 76h220v17H75z M75 146h129v17H75z M229 185h16v14h-16z"/></svg><figcaption>Report §7.4</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Modular wing–fuselage connection</h3><p>I designed the removable interface between the fuselage and the main wing structure. This underside view shows the shell meeting the center wing section.</p></div><figure><a href="../images/zephyr/joint.webp"><img loading="lazy" decoding="async" src="../images/zephyr/joint.webp" alt="Underside CAD view of the fuselage and center wing"></a><figcaption>Fig. 5.3.3</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Topology optimization</h3><p>I studied a separate fitting that joins the wing, landing gear and motor boom. My goal was a printable load-carrying shape that required little finishing. In the nylon simulation, mass fell from 2.624 kg to 559 g over 30 iterations. The finished PETG part weighed 300 g.</p></div><figure><a href="../images/zephyr/optimization.webp"><img loading="lazy" decoding="async" src="../images/zephyr/optimization.webp" alt="Optimized multi-interface fitting from the Fusion study"></a><figcaption>Fig. 7.4.2</figcaption></figure></article></div></section>
-<section class="case-section" id="control"><p class="eyebrow">Stability & control</p><h2>From predicted pitch response to installed linkages</h2><div class="evidence-grid"><article><div class="evidence-copy"><h3>Longitudinal stability</h3><p>I evaluated how pitching moment changed with angle of attack. The negative slope in the preliminary model indicated a restoring tendency at the modeled center of gravity. The measured balance point later shifted aft.</p></div><figure><a href="../images/zephyr/stability.webp"><img loading="lazy" decoding="async" src="../images/zephyr/stability.webp" alt="Pitching moment coefficient plotted against angle of attack"></a><figcaption>Fig. 5.5.1</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Control-surface sizing</h3><p>I sized the ailerons and the A-tail ruddervators. The aerodynamic model identifies the movable regions used to assess roll, pitch and yaw control.</p></div><figure><a href="../images/zephyr/surfaces.webp"><img loading="lazy" decoding="async" src="../images/zephyr/surfaces.webp" alt="Aerodynamic model with movable surface regions highlighted"></a><figcaption>Fig. 5.5.2</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Servo and linkage calculations</h3><p>I related the required surface deflections to servo travel and estimated hinge and actuator torque. The installed linkage shows how that motion reaches the surface. The design torque margin still required verification under load.</p></div><figure><a href="../images/zephyr/servos.webp"><img loading="lazy" decoding="async" src="../images/zephyr/servos.webp" alt="Installed servo and linkage at a control surface"></a><figcaption>Fig. 7.5.1</figcaption></figure></article></div></section>
-<section class="case-section" id="build"><p class="eyebrow">Construction & assembly</p><h2>From composite parts to the complete aircraft</h2><div class="evidence-grid"><article><div class="evidence-copy"><h3>Construction coordination</h3><p>I coordinated construction across the airframe build. This workshop photograph records the team’s vacuum-infusion process during composite fabrication.</p></div><figure><a href="../images/zephyr/construction.webp"><img loading="lazy" decoding="async" src="../images/zephyr/construction.webp" alt="Composite panel in its vacuum-infusion setup"></a><figcaption>Fig. 10.1.5</figcaption></figure></article>
-<article><div class="evidence-copy"><h3>Assembly coordination</h3><p>I coordinated final assembly as the team brought the wing, fuselage, booms and tail together. The completed aircraft shows the configuration that went forward to weighing and ground checks.</p></div><figure><a href="../images/zephyr/assembly.webp"><img loading="lazy" decoding="async" src="../images/zephyr/assembly.webp" alt="Completed ZEPHYR prototype on the ground"></a><figcaption>Fig. 10.5.2</figcaption></figure></article></div><div class="film-row"><div><h3>Assembly film</h3><p>I created this animation to show the order in which the aircraft’s subassemblies come together. The exploded views make the interfaces visible before the parts move into position.</p><p><a href="../images/zephyr/assembly-film.webm">Open the assembly film</a></p></div><video class="assembly-film" controls playsinline preload="none" poster="../images/zephyr/film.jpg" aria-label="ZEPHYR mechanical assembly animation"><source src="../images/zephyr/assembly-film.webm" type="video/webm"></video></div></section><section class="case-section" id="testing"><p class="eyebrow">Prototype testing</p><h2>Weighing and balancing the assembled aircraft</h2><p>The prototype weighed 7.870 kg without payload, within the 8 kg target. When the team balanced the aircraft, the center of gravity fell 100 mm aft of my preliminary CAD estimate. That shift called for a new longitudinal stability assessment before fixed-wing flight.</p><p>The aircraft lifted off during its first vertical test but did not hold a stable attitude. Sustained hover, transition and cruise remained open test objectives.</p></section>
-<figure id="concentration-class" style="margin:1.5rem auto;text-align:center"><a href="../images/zephyr/concentration-class.webp"><img src="../images/zephyr/concentration-class.webp" width="1280" height="960" loading="lazy" decoding="async" alt="The aeronautical concentration class gathered around two aircraft prototypes in the workshop"></a><figcaption>Our aeronautical concentration class with the aircraft prototypes, 2026.</figcaption></figure>
-<div class="next-project"><a href="wingull.html">Explore Wingull →</a><a href="../index.html#projects">All aircraft</a></div></div></main>
-<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer></body></html>
+<main id="main" class="container zephyr"><a class="back-link" href="../index.html#projects">← All aircraft</a>
+<header><div class="hero-copy">
+<div class="k">Tecnológico de Monterrey · Aeronautas × OTECH · 2026</div>
+<h1>ZEPHYR</h1>
+<h2>Designing and integrating a VTOL delivery aircraft</h2>
+<p><b>Roberto Guagnelli · Aircraft configuration, stability and mechanical design</b></p>
+<p>I proposed the configuration, developed the theoretical design and translated the aircraft geometry into CAD. Our team’s challenge was to combine vertical takeoff, wing-borne cruise and winch delivery of a 3 kg package.</p>
+</div>
+<figure><img alt="The assembled prototype with four vertical lift motors and a rear cruise propeller." src="../images/zephyr/prototype.webp"><figcaption>The assembled prototype with four vertical lift motors and a rear cruise propeller.</figcaption></figure></header><nav aria-label="Project sections"><a href="#airframe">Configuration</a><a href="#stability">Stability</a><a href="#structure">Mechanical design</a><a href="#control">Controls</a><a href="#build">Assembly</a><a href="#testing">Testing</a></nav><section id="airframe"><div>
+<h2>One configuration for three phases of flight</h2>
+<p>I designed a 2 m NACA 4412 wing with a constant-chord center section to attach the fuselage and twin booms. The outer panels taper from 444 to 200 mm. The booms carry the lift motors and connect the wing to the required A-tail. During delivery, the rotors must support the aircraft and its suspended payload.</p>
+</div>
+<div class="plan"><figure><img alt="Plan view showing the fuselage and boom attachment points on the center section." src="../images/zephyr/planform.webp" loading="lazy"><figcaption>Plan view showing the fuselage and boom attachment points on the center section.</figcaption></figure></div></section><section id="stability"><h2>Where should the tail sit?</h2>
+<p>I iterated the geometry in XFLR5 and checked it in AERO Console with AVL. I chose 850 mm between the wing and tail quarter-chord points to provide the required moment arm while clearing the lift rotors.</p>
+<div class="grid">
+<figure><img alt="Predicted pitching moment versus angle of attack in the preliminary model." src="../images/zephyr/pitch.webp" loading="lazy"><figcaption>Predicted pitching moment versus angle of attack in the preliminary model.</figcaption></figure><div>
+<p><b>Preliminary design.</b> With the center of gravity (CG) at 111 mm, XFLR5 predicted a static margin of +15.05% of mean aerodynamic chord. AVL predicted +16.9%. Both models indicated longitudinal static stability.</p>
+<p><b>As built.</b> The team measured the CG 211 mm aft of the root leading edge. Keeping the same datum and preliminary XFLR5 neutral point gives an estimated margin of −9.38%. The mass distribution needed reassessment before fixed-wing flight.</p>
+</div>
+</div>
+<small>Final engineering report · pp. 29–30, 39 and 69</small></section>
+<section id="structure"><h2>From the airframe to its interfaces</h2>
+<p>I modeled the wing, tail, booms and fuselage. I designed the fuselage–wing, wing–boom and landing gear–boom connections, along with the winch mount. I also contributed to the conceptual design of the winch and the internal fuselage structure.</p>
+<div class="grid">
+<figure><img src="../images/zephyr/alignment.webp" alt="Interlocking features align the removable wing–fuselage joint." loading="lazy"><figcaption>Interlocking features align the removable wing–fuselage joint.</figcaption></figure><figure><img src="../images/zephyr/avionics-iso.webp" alt="Internal supports and equipment layout inside the fuselage." loading="lazy"><figcaption>Internal supports and equipment layout inside the fuselage.</figcaption></figure>
+</div>
+<div class="cadbox">
+<h3>Explore the CAD assembly</h3>
+<div class="scenes" aria-label="Choose a CAD view">
+<button data-view="6" aria-pressed="true">Wing–fuselage joint</button><button data-view="7" aria-pressed="false">Winch installation</button>
+</div>
+<canvas id="model3" tabindex="0" aria-label="Interactive aircraft. Drag or use the arrow keys to rotate."></canvas><div class="cadtools">
+<span>Drag to rotate</span><button id="cadpause">Pause</button><button id="cadreset">Reset view</button>
+</div>
+<p id="cadcaption" aria-live="polite">The fuselage rises into the wing. Rotate the model to follow the removable joint through the assembly sequence.</p>
+</div>
+<h3>The wing–boom fitting</h3>
+<p>I carried out the full generative design study in Fusion 360. The fitting transfers landing gear and motor-boom loads into the wing. I defined the interfaces to preserve, the constraints and the applied loads, then minimized mass with a target safety factor of 2.</p>
+<div class="grid">
+<figure><img alt="Initial ribbed fitting." src="../images/zephyr/coupling-before.webp" loading="lazy"><figcaption>Initial ribbed fitting.</figcaption></figure><figure><img alt="Revised geometry with integrated attachment points." src="../images/zephyr/coupling-after.webp" loading="lazy"><figcaption>Revised geometry with integrated attachment points.</figcaption></figure>
+</div>
+<p><b>78.7% lower calculated mass.</b> Over 30 iterations, the nylon model went from 2.624 kg to 559 g. The printed PETG part weighed 300 g with two perimeters and 5% infill. Its material and internal structure require separate structural verification.</p>
+<small>Final engineering report · pp. 51–52</small></section>
+<section id="control"><h2>From control-surface loads to servo torque</h2>
+<p>I sized the ailerons and A-tail ruddervators, calculated their hinge moments and converted them to pushrod forces and servo torque using the effective linkage arms at each deflection.</p>
+<div class="grid">
+<div>
+<b class="metric">5.61 kgf·cm</b> Design torque per aileron.</div>
+<div>
+<b class="metric">9.09 kgf·cm</b> Design torque per ruddervator before sharing the load between servos.</div>
+</div>
+<p>At 22 m/s and +20° aileron deflection, the ideal torque was 1.50 kgf·cm. A sizing multiplier of 3 and an assumed 80% mechanical efficiency raised the design requirement to 5.61 kgf·cm. The proposed servo provided about 2.2 kgf·cm at stall, revealing a shortfall to investigate under load.</p>
+<small>Final engineering report · section 9.2, pp. 57–60</small></section>
+<section id="build"><div>
+<h2>Assembling ZEPHYR</h2>
+<p>I produced this 22-step assembly film to show how the wing, fuselage, booms and tail come together. The exploded views expose each mechanical interface before the parts move into position.</p>
+</div>
+<figure><video poster="../images/zephyr/assembly-poster.webp" controls playsinline preload="none" aria-label="Aircraft assembly sequence by Roberto Guagnelli." src="../images/zephyr/assembly-steps.mp4"></video><figcaption>Aircraft assembly sequence by Roberto Guagnelli.</figcaption></figure></section><section id="testing"><h2>What the tests demonstrated</h2>
+<div class="tests">
+<article><figure><video poster="../images/zephyr/bench-poster.webp" controls playsinline preload="none" aria-label="Winch bench test" src="../images/zephyr/bench.mp4"></video><figcaption>Winch bench test</figcaption></figure><p><b>Payload handling.</b> The 30:1 worm-drive winch held a 3 kg load after power was removed. The team demonstrated controlled lowering and manual release. Automatic release remained open.</p></article><article><figure><video poster="../images/zephyr/lift-poster.webp" controls playsinline preload="none" aria-label="Vertical lift test" src="../images/zephyr/lift.mp4"></video><figcaption>Vertical lift test</figcaption></figure><p><b>Flight test.</b> The prototype lifted off without achieving stable hover. With 9.6 kgf of combined bench thrust, the estimated thrust-to-weight ratio fell from <b>1.22 unloaded</b> to <b>0.88 with 3 kg</b>. At full payload, the available thrust fell below the aircraft’s weight. Transition and cruise remained unverified.</p></article>
+</div>
+<small>The thrust calculation uses the 7.870 kg unloaded mass in the final report (p. 79). The earlier technical presentation reported 7.5 kg.</small></section><figure id="concentration-class" style="margin:1.5rem auto;text-align:center"><a href="../images/zephyr/concentration-class.webp"><img src="../images/zephyr/concentration-class.webp" width="1280" height="960" loading="lazy" decoding="async" alt="The aeronautical concentration class gathered around two aircraft prototypes in the workshop"></a><figcaption>Our aeronautical concentration class with the aircraft prototypes, 2026.</figcaption></figure>
+<div class="next-project"><a href="wingull.html">Explore Wingull →</a><a href="../index.html#projects">All aircraft</a></div></main>
+<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer><script defer src="zephyr-cad.js"></script></body></html>
