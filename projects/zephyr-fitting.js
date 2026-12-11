@@ -27,6 +27,7 @@ document.querySelector('#reset').onclick=()=>{t=6.5;yaw=.20;pitch=-.48;zoom=1;pa
 c.onpointerdown=e=>{pause();drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
 c.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];request()};
 c.onlostpointercapture=()=>drag=null;
+c.onkeydown=e=>{if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();pause();yaw+=(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.12;pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.key==='ArrowDown'?.12:e.key==='ArrowUp'?-.12:0)));request()};
 function setZoom(value){zoom=Math.max(.6,Math.min(3,value));request()}
 document.querySelector('#fitzoomin')?.addEventListener('click',()=>setZoom(zoom*1.2));
 document.querySelector('#fitzoomout')?.addEventListener('click',()=>setZoom(zoom/1.2));
