@@ -73,11 +73,24 @@
       let fraction = 0;
       let pauseUntil = 0;
       let pointerHeld = false;
-      let inView = true;
+      let inView = false;
       let lastFrame = null;
+      let frameId = 0, wakeTimer=0, userPaused=prefersReducedMotion.matches;
+      const pauseButton=document.createElement('button');
+      pauseButton.type='button';
+      pauseButton.className='world-carousel-arrow world-carousel-pause';
+      const updatePause=()=>{
+        pauseButton.setAttribute('aria-label',userPaused?'Play automatic gallery scrolling':'Pause automatic gallery scrolling');
+        pauseButton.title=pauseButton.getAttribute('aria-label');
+        pauseButton.innerHTML=userPaused?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 12 7-12 7z"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>';
+      };
+      previousButton.parentElement.append(pauseButton);
+      updatePause();
+      pauseButton.addEventListener('click',()=>{userPaused=!userPaused;updatePause();schedule();});
     
       function pauseForInteraction() {
         pauseUntil = performance.now() + idleDelay;
+        schedule();
       }
     
       function modulo(value, period) {
@@ -191,27 +204,42 @@
       }
       window.addEventListener('resize', syncLayout);
     
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(entries => {
-          inView = entries.some(entry => entry.isIntersecting);
-        }, {threshold: 0}).observe(track);
+      const allowed=()=>inView&&!userPaused&&!pointerHeld&&!document.hidden&&!root.matches(':focus-within')&&!(imageDialog&&imageDialog.open);
+      function schedule(){
+        clearTimeout(wakeTimer);
+        if(frameId){cancelAnimationFrame(frameId);frameId=0;}
+        lastFrame=null;
+        if(!allowed())return;
+        const delay=pauseUntil-performance.now();
+        if(delay>0){wakeTimer=setTimeout(schedule,delay+10);return;}
+        frameId=requestAnimationFrame(tick);
       }
-    
-      function tick(now) {
-        if (lastFrame !== null && cycleWidth &&
-            now >= pauseUntil && !pointerHeld && inView &&
-            document.visibilityState !== 'hidden' &&
-            !prefersReducedMotion.matches && !(imageDialog && imageDialog.open)) {
-          const elapsed = Math.min((now - lastFrame) / 1000, 0.08);
-          track.scrollLeft += speed * elapsed;
+      function tick(now){
+        frameId=0;
+        if(!allowed()){lastFrame=null;return;}
+        if(lastFrame!==null&&cycleWidth){
+          const elapsed=Math.min((now-lastFrame)/1000,.08);
+          track.scrollLeft+=speed*elapsed;
           updatePosition();
         }
-        lastFrame = now;
-        requestAnimationFrame(tick);
+        lastFrame=now;
+        frameId=requestAnimationFrame(tick);
       }
-    
+      if('IntersectionObserver' in window){
+        new IntersectionObserver(entries=>{inView=entries.some(entry=>entry.isIntersecting);schedule();},{threshold:0}).observe(track);
+      }else inView=true;
+      root.addEventListener('focusin',schedule);
+      root.addEventListener('focusout',()=>requestAnimationFrame(schedule));
+      document.addEventListener('visibilitychange',schedule);
+      if(imageDialog){
+        new MutationObserver(schedule).observe(imageDialog,{attributes:true,attributeFilter:['open']});
+      }
+      const motionChanged=()=>{if(prefersReducedMotion.matches)userPaused=true;updatePause();schedule();};
+      if(prefersReducedMotion.addEventListener)prefersReducedMotion.addEventListener('change',motionChanged);
+      else prefersReducedMotion.addListener(motionChanged);
+
       setSlides(Array.from(track.querySelectorAll('.world-carousel-slide')));
-      requestAnimationFrame(tick);
+      schedule();
   }
 
   document.querySelectorAll(".world-showcase").forEach(initializeCarousel);
