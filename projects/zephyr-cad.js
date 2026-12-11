@@ -333,7 +333,7 @@ function showRenderedViews() {
   video.poster = '../images/zephyr/joint-open.webp';
   video.setAttribute('aria-label', 'Fuselage moving into the center wing joint');
   video.playsInline = true;
-  video.controls = true;
+  video.controls = false;
   video.muted = true;
   video.loop = true;
 
@@ -354,7 +354,7 @@ function showRenderedViews() {
       ? 'The transparent shell reveals the winch installation. I designed its mount in CAD and contributed to the winch concept.'
       : 'The fuselage rises into the wing. The blue fittings show how the removable joint aligns.';
     if (inside) video.pause();
-    else if (!reducedMotion) video.play().catch(() => { video.controls = true; });
+    else if (!reducedMotion) video.play().catch(() => {});
   }
 
   for (const button of buttons) button.onclick = () => selectView(button);
