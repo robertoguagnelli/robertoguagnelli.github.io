@@ -23,7 +23,16 @@
 .fd-details[open]{padding-bottom:12px}
 @media(max-width:650px){.fd-concept{overflow-x:auto}.fd-concept .fd-chart{min-width:660px}.fd-compact .fd-method{gap:18px}}
 </style>
-<style>.site-header nav .nav-cv{border:1px solid #668098;padding:5px 14px;border-radius:3px;color:#fff}@media(max-width:720px){.site-header nav .nav-cv{padding:3px 10px}}</style></head>
+<style>.site-header nav .nav-cv{border:1px solid #668098;padding:5px 14px;border-radius:3px;color:#fff}@media(max-width:720px){.site-header nav .nav-cv{padding:3px 10px}}</style><style>
+.ls-hero .ls-title { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:clamp(24px,4vw,56px); margin-bottom:8px; }
+.ls-title h1 { margin-bottom:18px; }
+.ls-title .ls-cover img { width:100%!important; height:auto!important; max-height:none!important; border-radius:10px; }
+.ls-title .ls-cover figcaption { position:static; color:#c4d2e0; padding:8px 0 0; background:transparent; }
+@media(max-width:850px) {
+  .ls-hero .ls-title { grid-template-columns:minmax(0,1fr); gap:20px; }
+}
+</style>
+</head>
 <body class="latias-study">
 <a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="container nav-container">
@@ -33,8 +42,9 @@
 <main id="main">
 <section class="ls-hero"><div class="container">
 <a class="back-link" href="../index.html#projects">← All projects</a>
-<div class="ls-title"><div><p class="eyebrow">SAE AERO DESIGN · 2026 · REGULAR CLASS</p><h1>Latias</h1></div><div><h2>From unstable modeled motion to a revised loading arrangement—and a flown aircraft.</h2><p>Design Captain &amp; Engineering Coordinator · Borregos CEM AeroDesign, Tecnológico de Monterrey</p></div></div>
+<div class="ls-title"><div><p class="eyebrow">SAE AERO DESIGN · 2026 · REGULAR CLASS</p><h1>Latias</h1><h2>From unstable modeled motion to a revised loading arrangement—and a flown aircraft.</h2><p>Design Captain &amp; Engineering Coordinator · Borregos CEM AeroDesign, Tecnológico de Monterrey</p></div>
 <figure class="ls-cover"><a href="../images/latias/hero-flight-2026.svg" class="image-link" target="_blank" rel="noopener" aria-label="Open full-size image: Latias twin-engine cargo aircraft in flight"><img src="../images/latias/hero-flight-2026.svg" width="1920" height="892" fetchpriority="high" decoding="async" alt="Latias twin-engine cargo aircraft in flight"></a><figcaption>Built, integrated, tested and flown.</figcaption></figure>
+</div>
 <div class="ls-metrics"><div><strong>Built</strong><span>Integrated aircraft flown</span></div><div><strong>Analyzed</strong><span>Empty and loaded flight dynamics</span></div><div><strong>300+</strong><span>CAD parts developed</span></div><div><strong>40+</strong><span>Team members</span></div></div>
 </div></section>
 <div class="container ls-body">
