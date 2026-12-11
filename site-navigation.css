@@ -51,3 +51,21 @@ html body > header.site-header nav .nav-linkedin{white-space:nowrap;color:#d4e0e
  html body main .mobile-index-original{display:none!important}
  html.aircraft-sticky-nav{scroll-padding-top:calc(var(--mobile-case-header-height,var(--aircraft-header-height,80px)) + 12px)}
 }
+
+/* Desktop project section index: one sticky index, with the current section marked. */
+@media(min-width:721px){
+ html.project-scrollspy{scroll-padding-top:calc(var(--project-header-height,65px) + var(--project-index-height,55px) + 12px)}
+ html.project-scrollspy body main nav[aria-label="Project sections"],
+ html.project-scrollspy body main nav[aria-label="On this page"]{position:sticky;top:var(--project-header-height,65px);z-index:90;background:#fff}
+ html.project-scrollspy body main .project-scroll-target{scroll-margin-top:0}
+ html.project-scrollspy body main nav[aria-label="Project sections"] a,
+ html.project-scrollspy body main nav[aria-label="On this page"] a{box-shadow:inset 0 -2px 0 transparent;transition:color .18s ease,background-color .18s ease,box-shadow .18s ease}
+ html.project-scrollspy body main nav[aria-label="Project sections"] a[aria-current="location"],
+ html.project-scrollspy body main nav[aria-label="On this page"] a[aria-current="location"]{color:#081a2f;background:#edf4fa;box-shadow:inset 0 -2px 0 #245a89;border-radius:3px 3px 0 0}
+ html body main .cfd-project-nav{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;padding:14px 0;border-bottom:1px solid #d9e1e8}
+ html body main .cfd-project-nav a{font-size:14px;color:#245a89;padding:5px 0;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){
+ html.project-scrollspy body main nav[aria-label="Project sections"] a,
+ html.project-scrollspy body main nav[aria-label="On this page"] a{transition:none}
+}
