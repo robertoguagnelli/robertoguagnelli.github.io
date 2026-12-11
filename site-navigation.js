@@ -43,18 +43,18 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
     const next=delta>0?1:-1;
     if(next!==direction){travel=0;direction=next;}
     travel+=Math.abs(delta);
-    if(next===1 && travel>=24 && y>120 && !header.contains(document.activeElement))compact(true);
+    if(next===1 && travel>=24 && y>120 && !header.querySelector(':focus-visible'))compact(true);
     if(next===-1 && travel>=14)compact(false);
   };
   window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});
-  header.addEventListener('focusin',()=>{if(mobile.matches)compact(false);});
+  header.addEventListener('focusin',event=>{if(mobile.matches && event.target===logo)compact(false);});
   if(mobile.addEventListener)mobile.addEventListener('change',reset);else mobile.addListener(reset);
   if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(header);
   window.addEventListener('resize',measure,{passive:true});
   reset();
 })();
 
-/* Scrollspy for the original desktop project index. No cloned navigation. */
+/* Shared scrollspy: original desktop index and one mobile-only strip. */
 (() => {
   const header=document.querySelector('body > .site-header');
   const nav=document.querySelector('main nav[aria-label="Project sections"],main nav[aria-label="On this page"]');
@@ -66,13 +66,31 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
     return target?{link,target}:null;
   }).filter(Boolean);
   if(!items.length)return;
+  const strip=document.createElement('nav');
+  strip.className='mobile-project-index';
+  strip.setAttribute('aria-label','Mobile project sections');
+  items.forEach(item=>{
+    const link=document.createElement('a');
+    link.href=item.link.getAttribute('href');
+    link.textContent=item.link.textContent.trim();
+    item.mobileLink=link;
+    strip.appendChild(link);
+  });
+  header.appendChild(strip);
+  const reveal=item=>{
+    if(!item || desktop.matches || !strip.clientWidth)return;
+    const rect=item.mobileLink.getBoundingClientRect(),bounds=strip.getBoundingClientRect();
+    // Scroll only the horizontal index, never the page.
+    if(rect.left<bounds.left+10)strip.scrollLeft+=rect.left-bounds.left-10;
+    else if(rect.right>bounds.right-10)strip.scrollLeft+=rect.right-bounds.right+10;
+  };
   items.forEach(item=>item.target.classList.add('project-scroll-target'));
   let active=null,queued=false;
   const mark=item=>{
     if(active===item)return;
-    if(active)active.link.removeAttribute('aria-current');
+    if(active){active.link.removeAttribute('aria-current');active.mobileLink.removeAttribute('aria-current');}
     active=item;
-    if(active)active.link.setAttribute('aria-current','location');
+    if(active){active.link.setAttribute('aria-current','location');active.mobileLink.setAttribute('aria-current','location');reveal(active);}
   };
   const measure=()=>{
     root.style.setProperty('--project-header-height',header.getBoundingClientRect().height+'px');
@@ -80,7 +98,6 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
   };
   const update=()=>{
     queued=false;
-    if(!desktop.matches){mark(null);return;}
     const top=header.getBoundingClientRect().height+nav.getBoundingClientRect().height;
     const line=top+Math.max(12,Math.min(72,(window.innerHeight-top)*0.12));
     let current=null;
@@ -99,7 +116,7 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
     mark(current);
   };
   const schedule=()=>{if(!queued){queued=true;requestAnimationFrame(update);}};
-  const reset=()=>{root.classList.toggle('project-scrollspy',desktop.matches);measure();schedule();};
+  const reset=()=>{root.classList.toggle('project-scrollspy',desktop.matches);measure();schedule();if(!desktop.matches)requestAnimationFrame(()=>reveal(active));};
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',reset,{passive:true});
   window.addEventListener('hashchange',schedule);
