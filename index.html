@@ -53,10 +53,14 @@
  .home-page .intro-work{margin-top:16px}
  .home-page .profile-facts>div{grid-template-columns:1fr;gap:2px;margin-top:16px}
 }
-/* Match the mobile portrait frame on desktop without changing the hero layout. */
+/* Center the framed portrait in the available right-hand area on desktop. */
 @media(min-width:721px){
- .home-page .portrait-frame{box-sizing:border-box;padding:10px;border:1px solid #7891a9;border-radius:6px;background:#102a46}
+ .home-page .profile-hero{grid-template-columns:minmax(0,1.65fr) minmax(170px,1fr);gap:clamp(28px,4vw,60px);align-items:center}
+ .home-page .portrait-frame{box-sizing:border-box;justify-self:center;align-self:center;width:min(210px,100%);margin:0;padding:10px;border:1px solid #7891a9;border-radius:6px;background:#102a46}
  .home-page .portrait{display:block;width:100%;height:auto;border-radius:2px}
+}
+@media(min-width:721px) and (max-width:1000px){
+ .home-page .portrait-frame{width:min(170px,100%)}
 }
 /* Center a framed portrait below the introduction on mobile. */
 @media(max-width:720px){
