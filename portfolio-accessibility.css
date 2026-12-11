@@ -1,0 +1,39 @@
+/* Shared accessibility improvements: no changes to the desktop content composition. */
+html body :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{
+ outline:2px solid #245a89;outline-offset:3px;
+}
+html body :is(.site-header,.hero,.ls-hero,.digital-hero,.bic-hero,.ex-hero,.cfd-hero,.ls-flight,.fd-model,.portfolio-media-dialog,.cadbox,.viewer,footer) :where(a,button,summary,input,select,textarea,[tabindex]):focus-visible{
+ outline-color:#9dc5ec;
+}
+html body main :is(.cfd-note,.ls-note,.world-carousel-hint,.study-note,.small-note){color:#4f6476}
+html body main :is(.ls-hero,.digital-hero,.bic-hero,.ex-hero,.cfd-hero,.ls-flight,.fd-model) :is(.ls-note,.cfd-note,.small-note){color:#c4d2e0}
+html body main .ls-thread span{color:#58748d}
+html body main .world-carousel-pause svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+html body main .world-carousel-controls{flex-wrap:nowrap;gap:6px}
+html body main .world-carousel-pause{flex:0 0 auto}
+html body .portfolio-video-toggle,html body .portfolio-video-progress{background:#081a2fe8;-webkit-backdrop-filter:none;backdrop-filter:none}
+html body .portfolio-video-progress input[type=range]{height:22px;background-size:100% 5px;background-repeat:no-repeat;background-position:center}
+html body .portfolio-video-progress input[type=range]::-webkit-slider-thumb{width:17px;height:17px}
+html body .portfolio-video-progress input[type=range]::-moz-range-thumb{width:17px;height:17px}
+html body main video[width][height]{max-width:100%;height:auto}
+html body main .cfd-video-crop video{max-width:none;height:100%}
+html body .skip-link:focus{z-index:110}
+@media(pointer:coarse){
+ html body .portfolio-video-shell>.portfolio-video-toggle{width:44px;height:44px}
+ html body .portfolio-video-shell>.portfolio-video-progress{height:44px;right:64px}
+ html body .portfolio-media-dialog button,
+ html body main :is(.world-carousel-arrow,.viewer-zoom button,.cadtools button,.fitcontrols button,.cfd-toggle),
+ html body .video-dialog .dialog-close{min-height:44px;min-width:44px}
+ html body main .world-carousel-arrow{padding:0}
+ html body main input[type=range]:not(.portfolio-video-progress input){min-height:24px}
+ html body > header.site-header nav[aria-label="Main navigation"]>a{min-height:32px;display:inline-flex;align-items:center;gap:3px}
+ html body main nav:is([aria-label="Project sections"],[aria-label="On this page"]) a{min-height:36px;display:inline-flex;align-items:center}
+ /* Preserve the one-line media toolbar on small phones; adjacent buttons remain spaced. */
+ @media(max-width:420px){
+  html body .portfolio-media-dialog button{min-width:32px}
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto!important}
+ html body main :is(.selected-case,.mechanical-case,.world-carousel-arrow,.portfolio-video-progress){transition:none!important}
+}
