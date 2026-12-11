@@ -94,3 +94,11 @@ html body > header.site-header > nav.mobile-project-index{display:none!important
  html.mobile-case-navigation body > header.site-header > nav.mobile-project-index > a[aria-current="location"]{color:#081a2f;background:#edf4fa;box-shadow:inset 0 -2px 0 #245a89}
  html.mobile-case-navigation body > header.site-header > nav.mobile-project-index > a:focus-visible{outline:2px solid #448bd0;outline-offset:-2px}
 }
+
+/* Prevent the mobile rubber-band from exposing a white strip above the sticky header.
+   Retain normal vertical scrolling and the independent horizontal project index. */
+@media(max-width:720px){
+ html{background-color:#081a2f;overscroll-behavior-y:none}
+ html body{overscroll-behavior-y:none}
+ html body > header.site-header{top:0;background-color:#081a2f}
+}
