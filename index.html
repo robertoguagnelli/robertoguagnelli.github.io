@@ -130,6 +130,23 @@
 <link rel="stylesheet" href="site-navigation.css?v=20261211-5"><script defer src="site-navigation.js?v=20261211-5"></script>
 <link rel="stylesheet" href="portfolio-typography.css?v=20261211">
 <link rel="stylesheet" href="portfolio-icons.css?v=1">
+<style>
+/* Aircraft cards: equal desktop photo area, individually framed without stretching.
+   Mobile diagonal crops remain unchanged. */
+@media(min-width:721px){
+ .home-page #projects .selected-grid{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .home-page #projects .selected-case{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr}
+ .home-page #projects .case-thumbnail{position:relative;display:block;width:100%;height:auto;min-height:0;aspect-ratio:1.86;padding:0;overflow:hidden;clip-path:none}
+ .home-page #projects .case-thumbnail img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;transform-origin:center}
+ .home-page #projects .selected-case[href="projects/latias.html"] .case-thumbnail img{object-position:43% 50%;transform:scale(1.04);transform-origin:46% 52%}
+ .home-page #projects .selected-case[href="projects/wingull.html"] .case-thumbnail img{object-position:60% 50%}
+ .home-page #projects .selected-case[href="projects/hyperion.html"] .case-thumbnail img{object-position:50% 48%;transform:scale(1.35);transform-origin:51% 48%}
+ .home-page #projects .selected-case[href="projects/zephyr.html"] .case-thumbnail img{object-position:50% 34%}
+ .home-page #projects .selected-copy{display:flex;flex-direction:column;min-width:0}
+ .home-page #projects .selected-copy .case-evidence{margin-top:auto}
+ .home-page #projects .selected-copy>p:not(.case-discipline):not(.case-evidence){margin-bottom:14px}
+}
+</style>
 </head>
 <body class="home-page">
 <a class="skip-link" href="#main">Skip to content</a>
