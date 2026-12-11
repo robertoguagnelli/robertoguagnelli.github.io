@@ -20,3 +20,23 @@ html body > header.site-header nav .nav-linkedin{white-space:nowrap;color:#d4e0e
  html body > header.site-header nav{gap:5px}
  html body > header.site-header nav a{font-size:.66rem}
 }
+
+/* Mobile case studies: compact the brand row, keep all global links and the section index. */
+.mobile-project-index{display:none}
+@media(max-width:720px){
+ html.mobile-case-navigation{scroll-padding-top:calc(var(--mobile-case-header-height,120px) + 12px)}
+ html.mobile-case-navigation main [id]{scroll-margin-top:0}
+ html.mobile-case-navigation body > header.site-header{overflow-anchor:none}
+ html.mobile-case-navigation body > header.site-header > .nav-container{transition:padding .22s ease,gap .22s ease}
+ html.mobile-case-navigation body > header.site-header .logo{max-height:38px;overflow:hidden;opacity:1;transition:max-height .22s ease,opacity .18s ease}
+ html.mobile-case-navigation body > header.site-header.is-compact > .nav-container{padding:5px 0;gap:0}
+ html.mobile-case-navigation body > header.site-header.is-compact .logo{max-height:0;opacity:0;pointer-events:none}
+ html.mobile-case-navigation body > header.site-header > .mobile-project-index{display:flex;align-items:center;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;width:100%;padding:4px 20px;background:#fff;border-top:1px solid #d9e1e8;border-bottom:1px solid #d9e1e8;-webkit-overflow-scrolling:touch}
+ html.mobile-case-navigation body > header.site-header > .mobile-project-index a{flex:0 0 auto;color:#245a89;font-size:.8rem;font-weight:500;padding:8px 0;line-height:1.4}
+ html.mobile-case-navigation body > header.site-header > .mobile-project-index a:hover{color:#081a2f;text-underline-offset:4px}
+ html.mobile-case-navigation .mobile-index-original{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html.mobile-case-navigation body > header.site-header > .nav-container,
+ html.mobile-case-navigation body > header.site-header .logo{transition:none}
+}
