@@ -27,7 +27,10 @@ document.querySelector('#reset').onclick=()=>{t=6.5;yaw=.20;pitch=-.48;zoom=1;pa
 c.onpointerdown=e=>{pause();drag=[e.clientX,e.clientY];c.setPointerCapture(e.pointerId)};
 c.onpointermove=e=>{if(!drag)return;yaw+=(e.clientX-drag[0])*.009;pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.clientY-drag[1])*.009));drag=[e.clientX,e.clientY];request()};
 c.onlostpointercapture=()=>drag=null;
-c.onwheel=e=>{if(!e.ctrlKey)return;e.preventDefault();zoom=Math.max(.6,Math.min(3,zoom*Math.exp(-.001*e.deltaY)));request()};
+function setZoom(value){zoom=Math.max(.6,Math.min(3,value));request()}
+document.querySelector('#fitzoomin')?.addEventListener('click',()=>setZoom(zoom*1.2));
+document.querySelector('#fitzoomout')?.addEventListener('click',()=>setZoom(zoom/1.2));
+c.addEventListener('wheel',e=>{if(!e.ctrlKey)return;e.preventDefault();setZoom(zoom*Math.exp(-.001*e.deltaY))},{passive:false});
 function frame(now){
  scheduled=false;
  if(last&&running&&visible)t=(t+Math.min(.1,(now-last)/1000))%12.5;
