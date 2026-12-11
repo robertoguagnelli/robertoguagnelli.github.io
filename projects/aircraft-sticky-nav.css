@@ -1,0 +1,22 @@
+/* Shared sticky navigation for all four aircraft case studies. */
+html.aircraft-sticky-nav { scroll-padding-top: calc(var(--aircraft-header-height,78px) + var(--aircraft-nav-height,60px) + 12px); }
+html.aircraft-sticky-nav body > .site-header { position:sticky; top:0; z-index:100; }
+html.aircraft-sticky-nav nav[aria-label="Project sections"] {
+  position:sticky; top:var(--aircraft-header-height,78px); z-index:90;
+  display:flex; align-items:center; flex-wrap:wrap; gap:10px 24px;
+  padding:14px 0; background:#fff; border-bottom:1px solid var(--border,#d9e1e8);
+}
+html.aircraft-sticky-nav nav[aria-label="Project sections"] a {
+  color:var(--blue); font-size:.875rem; font-weight:500; padding:5px 0;
+  border-bottom:1px solid transparent; white-space:nowrap;
+}
+html.aircraft-sticky-nav nav[aria-label="Project sections"] a:hover,
+html.aircraft-sticky-nav nav[aria-label="Project sections"] a:focus-visible { border-bottom-color:var(--blue); }
+html.aircraft-sticky-nav main section[id] { scroll-margin-top:0; }
+@media(max-width:720px) {
+  html.aircraft-sticky-nav nav[aria-label="Project sections"] {
+    flex-wrap:nowrap; overflow-x:auto; gap:18px; padding:12px 0;
+    -webkit-overflow-scrolling:touch;
+  }
+  html.aircraft-sticky-nav nav[aria-label="Project sections"] a { flex:0 0 auto; font-size:.8rem; }
+}
