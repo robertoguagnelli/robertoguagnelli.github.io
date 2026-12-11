@@ -204,7 +204,7 @@
       }
       window.addEventListener('resize', syncLayout);
     
-      const allowed=()=>inView&&!userPaused&&!pointerHeld&&!document.hidden&&!root.matches(':focus-within')&&!(imageDialog&&imageDialog.open);
+      const allowed=()=>inView&&!userPaused&&!pointerHeld&&!document.hidden&&!root.querySelector(':focus-visible:not(.world-carousel-pause)')&&!(imageDialog&&imageDialog.open);
       function schedule(){
         clearTimeout(wakeTimer);
         if(frameId){cancelAnimationFrame(frameId);frameId=0;}
