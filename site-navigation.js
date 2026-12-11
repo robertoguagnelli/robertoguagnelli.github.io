@@ -21,26 +21,6 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
   if(!header || !main) return;
   const root=document.documentElement;
   const mobile=matchMedia('(max-width:720px)');
-  const original=main.querySelector('nav[aria-label="Project sections"],nav[aria-label="On this page"]');
-  const index=document.createElement('nav');
-  index.className='mobile-project-index';
-  index.setAttribute('aria-label','Mobile project sections');
-  if(original){
-    original.classList.add('mobile-index-original');
-    original.querySelectorAll('a[href^="#"]').forEach(a=>index.appendChild(a.cloneNode(true)));
-  }else{
-    // Wing CFD has no original index; use its existing section headings.
-    main.querySelectorAll('section').forEach((section,i)=>{
-      const heading=section.querySelector('h2');
-      if(!heading)return;
-      if(!section.id)section.id='study-section-'+i;
-      const a=document.createElement('a');
-      a.href='#'+section.id;
-      a.textContent=(section.querySelector('.eyebrow')||heading).textContent.trim();
-      index.appendChild(a);
-    });
-  }
-  if(index.children.length)header.appendChild(index);
   const logo=header.querySelector('.logo');
   let lastY=Math.max(0,window.scrollY),travel=0,direction=0,queued=false;
   const measure=()=>root.style.setProperty('--mobile-case-header-height',header.getBoundingClientRect().height+'px');
@@ -68,7 +48,6 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
   };
   window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update);}},{passive:true});
   header.addEventListener('focusin',()=>{if(mobile.matches)compact(false);});
-  index.addEventListener('click',e=>{if(e.target.closest('a')){travel=0;direction=0;}});
   if(mobile.addEventListener)mobile.addEventListener('change',reset);else mobile.addListener(reset);
   if(typeof ResizeObserver==='function')new ResizeObserver(measure).observe(header);
   window.addEventListener('resize',measure,{passive:true});
