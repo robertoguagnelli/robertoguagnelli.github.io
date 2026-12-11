@@ -69,3 +69,9 @@ html body > header.site-header nav .nav-linkedin{white-space:nowrap;color:#d4e0e
  html.project-scrollspy body main nav[aria-label="Project sections"] a,
  html.project-scrollspy body main nav[aria-label="On this page"] a{transition:none}
 }
+
+/* One anchor offset, shared across the homepage and every project. */
+html.anchor-navigation{scroll-padding-top:calc(var(--anchor-header-height,65px) + var(--anchor-index-height,0px) + 32px)!important}
+html.anchor-navigation body main[id],
+html.anchor-navigation body main [id]{scroll-margin-top:0!important}
+html.anchor-navigation.anchor-instant{scroll-behavior:auto!important}
