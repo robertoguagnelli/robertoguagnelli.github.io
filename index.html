@@ -108,10 +108,12 @@
  .home-page .mechanical-case#interactive-3d h3{font-size:1.4rem}
 }
 @media(max-width:720px){
- .home-page .mechanical-case#interactive-3d{grid-column:1/-1;grid-template-columns:1fr}
- .home-page .mechanical-case#interactive-3d .mechanical-image{grid-column:1;grid-row:auto;min-height:0;height:auto;aspect-ratio:1600/651;clip-path:none}
- .home-page .mechanical-case#interactive-3d .mechanical-image img{object-fit:contain;object-position:center}
- .home-page .mechanical-case#interactive-3d>p,.home-page .mechanical-case#interactive-3d>h3{grid-column:1}
+ .home-page .mechanical-case#interactive-3d{grid-column:1/-1;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto auto;align-items:start}
+ .home-page .mechanical-case#interactive-3d>.case-discipline{grid-column:1;grid-row:1}
+ .home-page .mechanical-case#interactive-3d>h3{grid-column:1;grid-row:2}
+ .home-page .mechanical-case#interactive-3d>p:not(.case-discipline){grid-column:1;grid-row:3}
+ .home-page .mechanical-case#interactive-3d .mechanical-image{display:block;grid-column:1;grid-row:4;min-height:0;height:auto;width:100%;aspect-ratio:auto;clip-path:none;margin:0;padding:0;align-self:start}
+ .home-page .mechanical-case#interactive-3d .mechanical-image img{position:static;display:block;width:100%;height:auto;aspect-ratio:1600/651;object-fit:contain;object-position:center}
 }
 .home-page .site-header nav .nav-linkedin{white-space:nowrap;color:#d4e0ec}
 @media(max-width:360px){.home-page .site-header nav{gap:5px}.home-page .site-header nav a{font-size:.66rem}}
