@@ -1,0 +1,113 @@
+/* Shared project design system — based on Zephyr's compact, technical layout.
+   Composition, grid column counts, image crops and interactive behavior stay project-specific. */
+body.project-case{
+ --project-max:1120px;
+ --project-gutter:80px;
+ --project-section-space:26px;
+ --project-grid-gap:22px;
+ --project-block-space:18px;
+ --project-caption-gap:8px;
+ --project-media-radius:7px;
+ --project-cover-radius:10px;
+ --project-panel-radius:8px;
+ --project-button-radius:5px;
+ --project-rule:#cedae3;
+ --project-caption:#395468;
+ --project-caption-inverse:#b8cce0;
+ --project-button-ink:#1b374e;
+ --project-button-border:#698197;
+ --project-metric-size:clamp(1.8rem,3vw,2.7rem);
+}
+/* Consistent reading width and outer margins, without touching the global header. */
+body.project-case main > .container,
+body.project-case main > section > .container,
+body.project-case main > nav > .container{
+ width:min(var(--project-max),calc(100% - var(--project-gutter)));
+ max-width:var(--project-max);
+ margin-inline:auto;
+}
+body.project-case main > .container{min-width:0}
+body.project-case main :is(.case-hero,.ls-hero,.bic-hero,.ex-hero,.digital-hero,.cfd-hero){padding-top:28px}
+body.project-case main :is(.case-hero,.bic-hero,.ex-hero,.cfd-hero){padding-bottom:32px}
+body.project-case main :is(.zephyr-cover,.ls-title,.bic-hero-grid,.study-hero-grid){column-gap:clamp(24px,4vw,48px)}
+/* Section rhythm. Tinted bands and results panels retain their own composition. */
+body.project-case main :is(.case-section,.study-section,.bic-section,.ex-section,.digital-section,.cfd-section),
+body.project-case main :is(.ls-body,.zephyr)>section{
+ padding-block:var(--project-section-space);
+ border-bottom:1px solid var(--project-rule);
+}
+body.project-case main :is(.case-section,.study-section,.bic-section,.ex-section,.digital-section,.cfd-section,.ls-body>section,.zephyr>section) h2{
+ margin-top:0;
+ margin-bottom:14px;
+}
+body.project-case main :is(.case-section,.study-section,.bic-section,.ex-section,.digital-section,.cfd-section,.ls-body>section,.zephyr>section) h3{margin-bottom:10px}
+body.project-case main :is(.case-section,.study-section,.bic-section,.ex-section,.digital-section,.cfd-section,.ls-body>section,.zephyr>section) p:not(.eyebrow){margin-bottom:14px}
+body.project-case main :is(.digital-heading,.cfd-section-head){margin-bottom:var(--project-block-space)}
+body.project-case main :is(.story-pair,.hp-pair,.detail-grid,.evidence-grid,.operations-grid,.wingull-media-pair,.ls-pair,.ls-role,.ls-electrical,.ls-payload-row,.ls-wing,.ls-ops,.fd-method,.fd-eigen,.fd-plots,.study-figure-grid,.bic-design-grid,.bic-secondary-grid,.bic-build-grid,.bic-video-grid,.bic-result-pair,.ex-extra-grid,.ex-load-grid,.ex-context,.study-evidence-grid,.cfd-pair,.cfd-plots,.cfd-media-grid,.cfd-method,.challenge-grid,.model-grid,.creature-grid,.world-grid,.workflow-grid,.additional-project-grid,.additional-project-copy,.zephyr .grid,.zephyr .tests){gap:var(--project-grid-gap)}
+body.project-case main :is(.story-pair,.hp-pair,.detail-grid,.evidence-grid,.operations-grid,.ls-pair,.fd-method,.fd-eigen,.study-figure-grid,.ex-load-grid,.study-evidence-grid,.cfd-method,.challenge-grid){margin-block:var(--project-block-space)}
+/* Hero metrics: preserve counts and dark/light backgrounds. */
+body.project-case main :is(.metrics,.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof){gap:20px;padding-block:22px}
+body.project-case main .metrics{margin-bottom:24px;border-bottom:1px solid var(--project-rule)}
+body.project-case main :is(.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof){border-top:1px solid #597083}
+body.project-case main :is(.bic-metrics,.ex-metrics){margin-top:22px}
+body.project-case main :is(.metrics,.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof)>div{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:5px;min-width:0;border:0;padding:0}
+body.project-case main :is(.metrics,.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof)>div+div{border-left:1px solid var(--project-rule);padding-left:16px}
+body.project-case main :is(.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof)>div+div{border-left-color:#597083}
+body.project-case main :is(.metrics,.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof)>div>strong{display:block;font-size:var(--project-metric-size);font-weight:500;line-height:1.12;letter-spacing:-.05em;max-width:100%;overflow-wrap:anywhere}
+body.project-case main :is(.metrics,.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof)>div>span{display:block;max-width:none;margin:0;line-height:1.45}
+body.project-case main .metrics>div>strong{color:var(--navy,#081a2f)}
+body.project-case main :is(.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof)>div>strong{color:white}
+/* Consistent captions and modest media corners, not a forced aspect ratio. */
+body.project-case main figure{min-width:0}
+body.project-case main figure img,
+body.project-case main figure video,
+body.project-case main .portfolio-video-shell,
+body.project-case main .zoom-image{border-radius:var(--project-media-radius)}
+body.project-case main :is(.case-hero,.ls-hero,.bic-hero,.ex-hero,.digital-hero,.cfd-hero) figure img{border-radius:var(--project-cover-radius)}
+body.project-case main figure figcaption{
+ font-size:14px!important;line-height:1.45!important;
+ color:var(--project-caption);margin-top:0;padding-top:var(--project-caption-gap)!important;
+}
+body.project-case main figure figcaption p{margin:5px 0 0!important;font-size:14px!important;line-height:1.45!important}
+body.project-case main :is(.case-hero,.ls-hero,.bic-hero,.ex-hero,.digital-hero,.cfd-hero) figure figcaption{color:var(--project-caption-inverse)}
+body.project-case main .ls-cover figcaption{position:static;background:transparent;padding:8px 0 0!important}
+body.project-case main :is(.study-figure>a,.cfd-hero-media,.cfd-pair figure,.cfd-plots figure,.study-evidence-grid figure,.world-carousel-slide,.world-grid>article,.project-video-card,.trade-card,.study-table,.bic-table,.ex-table,.cadbox,#fitting .viewer,.fd-model,.fd-modal-card){border-radius:var(--project-panel-radius);border-color:var(--project-rule)}
+body.project-case main :is(.cfd-hero-media,.cfd-pair,.study-evidence-grid,.world-carousel-slide) figure figcaption,
+body.project-case main :is(figure.cfd-hero-media,figure.world-carousel-slide)>figcaption{padding:12px 16px!important}
+body.project-case main .cfd-hero-media figcaption{background:#fff;color:var(--project-caption)}
+body.project-case main .cfd-hero-media figcaption p{color:var(--project-caption)}
+/* Quiet separators and technical notes. Keep dark simulation panels and highlighted results. */
+body.project-case main :is(.presentation-source,.study-note,.scope-note,.fitnote){border-left-width:3px;border-left-color:#396e80;padding:12px 16px;margin-block:var(--project-block-space)}
+body.project-case main :is(.study-table,.bic-table,.ex-table){overflow-x:auto}
+body.project-case main :is(.study-table,.bic-table,.ex-table) :is(th,td){border-bottom-color:var(--project-rule)}
+body.project-case main :is(.project-details,.ls-source,.ls-analysis,.bic-extra,.ex-extra){border-color:var(--project-rule)}
+body.project-case main :is(.next-project,.study-next,.ex-close){padding-block:26px;gap:14px 22px}
+body.project-case main :is(.next-project,.study-next,.ex-close) a{font-weight:600}
+/* Shared button geometry. Do not override circular playback/zoom badges or image buttons. */
+body.project-case main :is(.cadbox button,#fitting button,.cfd-toggle,.button,.dialog-close,.world-carousel-arrow){
+ border-radius:var(--project-button-radius);font-family:inherit;
+}
+body.project-case main :is(.cadbox button,.cfd-toggle,.dialog-close){
+ border:1px solid var(--project-button-border);background:white;color:var(--project-button-ink);
+ font-size:14px;line-height:1.4;padding:7px 10px;
+}
+body.project-case main :is(.cadbox button,.cfd-toggle,.dialog-close):hover{background:#edf4f6}
+body.project-case main .cadbox [aria-pressed="true"]{background:#183e5e;color:#fff}
+body.project-case main #fitting button{border-radius:6px;padding:7px 12px}
+body.project-case main :is(.cadbox,#fitting) .viewer-zoom button{min-width:36px;min-height:36px;padding:4px 8px;font-size:20px;line-height:1}
+body.project-case main :is(.cadbox button,#fitting button,.cfd-toggle,.dialog-close,.world-carousel-arrow,.button):focus-visible{outline:2px solid #448bd0;outline-offset:3px}
+@media(pointer:coarse){body.project-case main :is(.cadbox,#fitting) .viewer-zoom button{min-width:44px;min-height:44px}}
+/* Keep the same spacing scale on phones, while retaining responsive grids. */
+@media(max-width:720px){
+ body.project-case{--project-gutter:40px;--project-section-space:20px;--project-grid-gap:14px;--project-block-space:14px;--project-metric-size:clamp(1.35rem,5.4vw,2rem)}
+ body.project-case main :is(.case-hero,.ls-hero,.bic-hero,.ex-hero,.digital-hero,.cfd-hero){padding-top:22px}
+ body.project-case main :is(.case-hero,.bic-hero,.ex-hero,.cfd-hero){padding-bottom:24px}
+ body.project-case main :is(.zephyr-cover,.ls-title,.bic-hero-grid,.study-hero-grid){gap:20px}
+ body.project-case main :is(.metrics,.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof){gap:14px;padding-block:18px}
+ body.project-case main :is(.metrics,.ls-metrics,.bic-metrics,.ex-metrics,.digital-proof)>div+div{padding-left:10px}
+ body.project-case main :is(.metrics,.ls-metrics)>div:nth-child(3){border-left:0;padding-left:0}
+ body.project-case.engineering-page main .metrics>div:nth-child(3){border-left:1px solid var(--project-rule);padding-left:10px}
+ body.project-case main :is(.cfd-hero-media,.cfd-pair,.study-evidence-grid,.world-carousel-slide) figure figcaption,
+ body.project-case main :is(figure.cfd-hero-media,figure.world-carousel-slide)>figcaption{padding:10px 12px!important}
+ body.project-case main .cfd-plots figure{padding:14px}
+}
