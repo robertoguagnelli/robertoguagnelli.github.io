@@ -45,7 +45,7 @@
  html body main .mobile-table-scroll{display:block;width:100%}
  html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll){min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
  html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll) table{max-width:none;min-width:100%;width:100%}
- html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll) :is(th,td){white-space:normal;max-width:240px;overflow-wrap:anywhere}
+ html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll) :is(th,td){white-space:normal;max-width:240px;overflow-wrap:normal}
  html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll):focus-visible{outline:2px solid #448bd0;outline-offset:2px}
  /* Keep gallery overflow local and intentional. */
  body.interactive-page main :is(.world-carousel-track,.additional-model-gallery,.bloodborne-media-row){min-width:0;max-width:100%;overflow-x:auto}
@@ -76,4 +76,79 @@
  body.latias-study main .ls-cg small{font-size:12px!important}
  body.project-case main .zephyr .tests article{grid-template-columns:minmax(0,1fr)}
  html body > header.site-header > .nav-container > nav[aria-label="Main navigation"]{gap:3px!important}
+}
+
+/* Keep the aircraft visible when a narrow card needs several lines of copy. */
+@media (max-width: 430px) {
+  .home-page #projects .selected-case {
+    grid-template-columns: 50% minmax(0, 1fr);
+    grid-template-rows: 1fr 1fr auto auto;
+    row-gap: 0;
+  }
+
+  .home-page #projects .selected-copy {
+    display: contents;
+  }
+
+  .home-page #projects .case-thumbnail {
+    grid-area: 1 / 1 / 3 / 2;
+    align-self: stretch;
+    width: 100%;
+    min-height: 0;
+    aspect-ratio: 1.65;
+  }
+
+  .home-page #projects .case-discipline,
+  .home-page #projects h3 {
+    grid-column: 2;
+    margin: 0 10px 0 6px;
+  }
+
+  .home-page #projects .case-discipline {
+    align-self: end;
+    margin-bottom: 4px;
+  }
+
+  .home-page #projects h3 {
+    align-self: start;
+    gap: 3px;
+  }
+
+  .home-page #projects .selected-copy > p:not(.case-discipline) {
+    grid-column: 1 / -1;
+    margin: 10px 14px 0;
+  }
+
+  .home-page #projects .selected-copy > p.case-evidence:not(.case-discipline) {
+    margin: 8px 14px 12px;
+    padding-top: 7px;
+  }
+}
+
+/* Pair each metric with its description even when the labels wrap. */
+@media (max-width: 430px) {
+  body.interactive-page main .digital-proof {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  body.interactive-page main .digital-proof > div:nth-child(n) {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 12px;
+    align-items: baseline;
+    border-left: 0;
+    padding: 10px 0;
+  }
+
+  body.interactive-page main .digital-proof > div + div {
+    border-top: 1px solid #ffffff26;
+  }
+}
+
+/* A changing header height must not feed a reverse scroll into its direction detector. */
+@media (max-width: 720px) {
+  html.mobile-case-navigation {
+    overflow-anchor: none;
+  }
 }
