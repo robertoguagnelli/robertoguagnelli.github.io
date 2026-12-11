@@ -2,7 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZEPHYR | VTOL Aircraft Integration | Roberto Guagnelli</title>
 <meta name="description" content="Designing and assembling a modular VTOL airframe, from component layout to the first lift-off.">
-<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portfolio-refinement.css"><link rel="stylesheet" href="zephyr-case.css?v=3"></head>
+<link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portfolio-refinement.css"><link rel="stylesheet" href="zephyr-case.css?v=3">
+<style>
+.zephyr-cover { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(24px,4vw,56px); }
+.zephyr-cover figure { margin:0; min-width:0; }
+.case-page .zephyr-cover figure img { width:100%!important; max-height:none!important; border-radius:10px; }
+.zephyr-cover figcaption { color:#b8cce0; font-size:.8rem; line-height:1.45; padding-top:8px; }
+@media(max-width:850px) { .zephyr-cover { grid-template-columns:minmax(0,1fr); gap:20px; } }
+</style>
+</head>
 <body class="case-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container nav-container">
@@ -13,13 +21,19 @@
 
 <main id="main">
 <section class="hero case-hero">
-<div class="container">
+<div class="container zephyr-cover">
+<div>
 <a class="back-link" href="../index.html#projects">← All projects</a>
 <p class="eyebrow">Tecnológico de Monterrey · 2026 · Aeronautas × OTECH</p>
 <h1>Zephyr</h1>
 <h2>A VTOL aircraft designed to deliver a 3 kg package.</h2>
 <p class="hero-text">I proposed the configuration, sized the aircraft and modeled it in CAD for vertical takeoff, wing-borne cruise and winch delivery.</p>
 <p class="role">Aircraft configuration, stability and mechanical design</p>
+</div>
+<figure class="aircraft-overview">
+<a class="image-link" href="../images/zephyr/prototype.webp" target="_blank" rel="noopener"><img src="../images/zephyr/prototype.webp" width="1150" height="642" fetchpriority="high" alt="Assembled Zephyr prototype with four lift motors on twin booms and a rear cruise propeller."></a>
+<figcaption>Zephyr prototype · Aeronautas × OTECH, 2026</figcaption>
+</figure>
 </div>
 </section>
 <div class="container case-body">
@@ -29,10 +43,6 @@
 <div><strong>4</strong><span>Lift motors</span></div>
 <div><strong>1</strong><span>Cruise propeller</span></div>
 </div>
-<figure class="aircraft-overview">
-<a class="image-link" href="../images/zephyr/prototype.webp" target="_blank" rel="noopener"><img src="../images/zephyr/prototype.webp" width="1150" height="642" fetchpriority="high" alt="Assembled Zephyr prototype with four lift motors on twin booms and a rear cruise propeller."></a>
-<figcaption>Zephyr prototype · Aeronautas × OTECH, 2026</figcaption>
-</figure>
 <nav class="case-nav" aria-label="Project sections"><a href="#airframe">Configuration</a><a href="#stability">Stability</a><a href="#structure">Mechanical design</a><a href="#fitting">Wing–boom fitting</a><a href="#control">Controls</a><a href="#build">Assembly</a><a href="#testing">Testing</a></nav>
 </div>
 <div class="container zephyr"><section id="airframe"><div>
