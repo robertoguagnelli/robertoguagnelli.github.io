@@ -9,6 +9,10 @@
 .case-page .zephyr-cover figure img { width:100%!important; max-height:none!important; border-radius:10px; }
 .zephyr-cover figcaption { color:#b8cce0; font-size:.8rem; line-height:1.45; padding-top:8px; }
 @media(max-width:850px) { .zephyr-cover { grid-template-columns:minmax(0,1fr); gap:20px; } }
+.viewer-zoom { display:flex; gap:5px; align-items:center; }
+.cadbox .viewer-zoom button, #fitting .viewer-zoom button { min-width:36px; min-height:36px; padding:4px 8px; font-size:20px; line-height:1; }
+#fitting .fitcontrols { flex-wrap:wrap; }
+@media(pointer:coarse) { .cadbox .viewer-zoom button, #fitting .viewer-zoom button { min-width:44px; min-height:44px; } }
 </style>
 </head>
 <body class="case-page"><a class="skip-link" href="#main">Skip to content</a>
@@ -69,7 +73,7 @@
 <button data-view="6" aria-pressed="true">Wing–fuselage joint</button><button data-view="7" aria-pressed="false">Winch installation</button>
 </div>
 <canvas id="model3" tabindex="0" aria-label="Interactive aircraft. Drag or use the arrow keys to rotate."></canvas><div class="cadtools">
-<span>Drag to rotate</span><button id="cadpause">Pause</button><button id="cadreset">Reset view</button>
+<span>Drag to rotate</span><div class="viewer-zoom" role="group" aria-label="Zoom controls"><button type="button" id="cadzoomout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="cadzoomin" aria-label="Zoom in" title="Zoom in">+</button></div><button id="cadpause">Pause</button><button id="cadreset">Reset view</button>
 </div>
 <p id="cadcaption" aria-live="polite">The fuselage rises into the wing. Rotate the model to follow the removable joint through the assembly sequence.</p>
 </div>
@@ -84,7 +88,7 @@
 <div class="viewer"><div class="fitrow"><b id="status">Loading geometry…</b><output id="val">100%</output></div>
 <canvas id="view" aria-label="Wing–boom fitting. Drag to rotate."></canvas>
 <input aria-label="Material removal animation" type="range" id="bar" min="0" max="100" step="2" value="100">
-<div class="fitrow"><button id="play">Play</button><button id="reset">Final view</button><span>Drag to rotate</span></div>
+<div class="fitrow fitcontrols"><button id="play">Play</button><button id="reset">Final view</button><div class="viewer-zoom" role="group" aria-label="Zoom controls"><button type="button" id="fitzoomout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="fitzoomin" aria-label="Zoom in" title="Zoom in">+</button></div><span>Drag to rotate</span></div>
 <small>The slider tracks a visual reconstruction of material removal. The percentage shows animation progress.</small></div>
 <figure id="fitFallback" hidden><img src="../images/zephyr/coupling-after.webp" alt="Fitting with integrated mounting points"><figcaption>Final fitting geometry</figcaption></figure></div>
 <h3>From initial volume to printed part</h3>
@@ -125,4 +129,4 @@
 </div>
 <small>The thrust calculation uses the 7.870 kg unloaded mass in the final report (p. 79). The earlier technical presentation reported 7.5 kg.</small></section><figure id="concentration-class" style="margin:1.5rem auto;text-align:center"><a href="../images/zephyr/concentration-class.webp"><img src="../images/zephyr/concentration-class.webp" width="1280" height="960" loading="lazy" decoding="async" alt="The aeronautical concentration class gathered around two aircraft prototypes in the workshop"></a><figcaption>Our aeronautical concentration class with the aircraft prototypes, 2026.</figcaption></figure>
 <div class="next-project"><a href="wingull.html">Explore Wingull →</a><a href="../index.html#projects">All aircraft</a></div></div></main>
-<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer><script defer src="zephyr-cad.js?v=2"></script><script defer src="zephyr-fitting.js?v=2"></script></body></html>
+<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer><script defer src="zephyr-cad.js?v=3"></script><script defer src="zephyr-fitting.js?v=3"></script></body></html>
