@@ -1,0 +1,9 @@
+/* Uniform inline SVG controls; inherit each link's existing foreground colour. */
+svg.portfolio-icon{display:inline-block;width:1em;height:1em;vertical-align:-.14em;flex:0 0 auto;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.site-header nav svg.portfolio-icon{width:1em;height:1em;vertical-align:-.12em}
+.home-page :is(.selected-copy,.mechanical-case) h3 svg.portfolio-icon{width:14px;height:14px}
+.zoom-hint{display:grid;place-items:center}
+.zoom-hint svg.portfolio-icon,.world-carousel-arrow svg.portfolio-icon{width:16px;height:16px;vertical-align:0}
+.video-play-icon svg.portfolio-icon{width:18px;height:18px;vertical-align:0}
+.video-library-columns .video-play-icon svg.portfolio-icon{width:12px;height:12px}
+@media(max-width:720px){.site-header nav svg.portfolio-icon{width:.9em;height:.9em}}
