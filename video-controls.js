@@ -44,6 +44,46 @@
     seek.setAttribute('aria-label','Video playback position');
     progress.appendChild(seek);
     shell.appendChild(progress);
+    // Reveal the timeline only near the controls, on touch, or via keyboard.
+    let fadeTimer=0;
+    let dragging=false;
+    const keyboardFocus=()=>seek.matches(':focus-visible');
+    const hideProgress=()=>{
+      clearTimeout(fadeTimer);
+      if(!dragging&&!keyboardFocus())shell.classList.remove('progress-visible');
+    };
+    const revealProgress=()=>{
+      if(progress.hidden)return;
+      shell.classList.add('progress-visible');
+      clearTimeout(fadeTimer);
+      if(!dragging&&!keyboardFocus())fadeTimer=setTimeout(hideProgress,1800);
+    };
+    shell.addEventListener('pointermove',event=>{
+      if(event.pointerType==='touch')return;
+      const bounds=shell.getBoundingClientRect();
+      if(bounds.bottom-event.clientY<=72&&event.clientY>=bounds.top)revealProgress();
+      else if(!dragging)hideProgress();
+    });
+    shell.addEventListener('pointerleave',event=>{
+      if(event.pointerType!=='touch')hideProgress();
+    });
+    shell.addEventListener('pointerdown',event=>{
+      if(event.pointerType==='touch'||event.target===button||button.contains(event.target))revealProgress();
+    });
+    seek.addEventListener('pointerdown',()=>{
+      dragging=true;
+      revealProgress();
+    });
+    const finishSeeking=()=>{
+      if(!dragging)return;
+      dragging=false;
+      revealProgress();
+    };
+    window.addEventListener('pointerup',finishSeeking,{passive:true});
+    window.addEventListener('pointercancel',finishSeeking,{passive:true});
+    seek.addEventListener('focus',revealProgress);
+    seek.addEventListener('blur',hideProgress);
+    seek.addEventListener('keydown',revealProgress);
     const syncButton=()=>{
       const paused=video.paused;
       button.innerHTML=paused?playIcon:pauseIcon;
@@ -54,7 +94,7 @@
       const duration=video.duration;
       const long=Number.isFinite(duration)&&duration>10;
       progress.hidden=!long;
-      if(!long)return;
+      if(!long){hideProgress();return;}
       const fraction=Math.max(0,Math.min(1,video.currentTime/duration));
       seek.value=String(Math.round(1000*fraction));
       seek.style.setProperty('--video-progress',100*fraction+'%');
@@ -68,6 +108,7 @@
       if(Number.isFinite(video.duration)&&video.duration>10){
         video.currentTime=video.duration*Number(seek.value)/1000;
         syncProgress();
+        revealProgress();
       }
     });
     ['play','pause','ended'].forEach(event=>video.addEventListener(event,syncButton));
