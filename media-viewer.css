@@ -22,3 +22,5 @@ dialog.portfolio-media-dialog[open]{display:grid;grid-template-rows:auto minmax(
 .portfolio-media-dialog .media-caption{padding:10px 18px max(14px,env(safe-area-inset-bottom));margin:0;text-align:center;color:#d5e2ed;font-size:14px;max-height:22dvh;overflow:auto;overflow-wrap:anywhere;border-top:1px solid #ffffff20}
 @media(max-width:420px){.portfolio-media-dialog .media-toolbar{gap:5px;padding-inline:8px}.portfolio-media-dialog .media-tools{gap:4px}.portfolio-media-dialog button{width:36px;height:40px}.portfolio-media-dialog .media-counter,.portfolio-media-dialog .media-zoom-level{min-width:30px;font-size:11px}.portfolio-media-dialog .media-caption{font-size:12px;padding-inline:12px}}
 @media(pointer:coarse){.portfolio-media-dialog button{min-height:44px}}
+
+@media(max-width:360px){.portfolio-media-dialog .media-toolbar{gap:4px;padding-inline:6px}.portfolio-media-dialog .media-tools{gap:3px}.portfolio-media-dialog button{width:32px}.portfolio-media-dialog .media-counter,.portfolio-media-dialog .media-zoom-level{min-width:28px;font-size:11px}}
