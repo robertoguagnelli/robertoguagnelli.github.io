@@ -33,6 +33,7 @@
 <link rel="stylesheet" href="../mobile-layout-fixes.css?v=1">
 <link rel="stylesheet" href="../media-viewer.css?v=1">
 <script defer src="../media-viewer.js?v=1"></script>
+<link rel="stylesheet" href="../portfolio-accessibility.css?v=1">
 </head>
 <body class="case-page project-case"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header"><div class="container nav-container">
@@ -52,7 +53,7 @@
 <p class="role">Aircraft configuration, stability and mechanical design</p>
 </div>
 <figure class="aircraft-overview">
-<a class="image-link" href="../images/zephyr/prototype.webp" target="_blank" rel="noopener"><img src="../images/zephyr/prototype.webp" width="1150" height="642" fetchpriority="high" alt="Assembled Zephyr prototype with four lift motors on twin booms and a rear cruise propeller."></a>
+<a class="image-link" href="../images/zephyr/prototype.webp" target="_blank" rel="noopener"><img src="../images/zephyr/prototype.webp" width="1150" height="642" fetchpriority="high" alt="Assembled Zephyr prototype with four lift motors on twin booms and a rear cruise propeller." decoding="async"></a>
 <figcaption>Zephyr prototype · Aeronautas × OTECH, 2026</figcaption>
 </figure>
 </div>
@@ -70,10 +71,10 @@
 <h2>One configuration for three phases of flight</h2>
 <p>I designed a 2 m NACA 4412 wing with a constant-chord center section to attach the fuselage and twin booms. The outer panels taper from 444 to 200 mm. The booms carry the lift motors and connect the wing to the required A-tail. During delivery, the rotors must support the aircraft and its suspended payload.</p>
 </div>
-<div class="plan"><figure><img alt="Plan view showing the fuselage and boom attachment points on the center section." src="../images/zephyr/planform.webp" loading="lazy"><figcaption>Plan view showing the fuselage and boom attachment points on the center section.</figcaption></figure></div></section><section id="stability"><h2>Where should the tail sit?</h2>
+<div class="plan"><figure><img alt="Plan view showing the fuselage and boom attachment points on the center section." src="../images/zephyr/planform.webp" loading="lazy" width="875" height="730" decoding="async"><figcaption>Plan view showing the fuselage and boom attachment points on the center section.</figcaption></figure></div></section><section id="stability"><h2>Where should the tail sit?</h2>
 <p>I iterated the geometry in XFLR5 and checked it in AERO Console with AVL. I chose 850 mm between the wing and tail quarter-chord points to provide the required moment arm while clearing the lift rotors.</p>
 <div class="grid">
-<figure><img alt="Predicted pitching moment versus angle of attack in the preliminary model." src="../images/zephyr/pitch.webp" loading="lazy"><figcaption>Predicted pitching moment versus angle of attack in the preliminary model.</figcaption></figure><div>
+<figure><img alt="Predicted pitching moment versus angle of attack in the preliminary model." src="../images/zephyr/pitch.webp" loading="lazy" width="584" height="427" decoding="async"><figcaption>Predicted pitching moment versus angle of attack in the preliminary model.</figcaption></figure><div>
 <p><b>Preliminary design.</b> With the center of gravity (CG) at 111 mm, XFLR5 predicted a static margin of +15.05% of mean aerodynamic chord. AVL predicted +16.9%. Both models indicated longitudinal static stability.</p>
 <p><b>As built.</b> The team measured the CG 211 mm aft of the root leading edge. Keeping the same datum and preliminary XFLR5 neutral point gives an estimated margin of −9.38%. The mass distribution needed reassessment before fixed-wing flight.</p>
 </div>
@@ -82,7 +83,7 @@
 <section id="structure"><h2>From the airframe to its interfaces</h2>
 <p>I modeled the wing, tail, booms and fuselage. I designed the fuselage–wing, wing–boom and landing gear–boom connections, along with the winch mount. I also contributed to the conceptual design of the winch and the internal fuselage structure.</p>
 <div class="grid">
-<figure><img src="../images/zephyr/alignment.webp" alt="Interlocking features align the removable wing–fuselage joint." loading="lazy"><figcaption>Interlocking features align the removable wing–fuselage joint.</figcaption></figure><figure><img src="../images/zephyr/avionics-iso.webp" alt="Internal supports and equipment layout inside the fuselage." loading="lazy"><figcaption>Internal supports and equipment layout inside the fuselage.</figcaption></figure>
+<figure><img src="../images/zephyr/alignment.webp" alt="Interlocking features align the removable wing–fuselage joint." loading="lazy" width="700" height="442" decoding="async"><figcaption>Interlocking features align the removable wing–fuselage joint.</figcaption></figure><figure><img src="../images/zephyr/avionics-iso.webp" alt="Internal supports and equipment layout inside the fuselage." loading="lazy" width="653" height="470" decoding="async"><figcaption>Internal supports and equipment layout inside the fuselage.</figcaption></figure>
 </div>
 <div class="cadbox">
 <h3>Explore the CAD assembly</h3>
@@ -104,16 +105,16 @@
 <strong class="saving">78.7% lighter</strong>
 <small>Calculated mass reduction over 30 iterations in PA 12 nylon.</small></div>
 <div class="viewer"><div class="fitrow"><b id="status">Loading geometry…</b><output id="val">100%</output></div>
-<canvas id="view" aria-label="Wing–boom fitting. Drag to rotate."></canvas>
+<canvas id="view" tabindex="0" aria-label="Wing–boom fitting. Drag or use the arrow keys to rotate."></canvas>
 <input aria-label="Material removal animation" type="range" id="bar" min="0" max="100" step="2" value="100">
 <div class="fitrow fitcontrols"><button id="play">Play</button><button id="reset">Final view</button><div class="viewer-zoom" role="group" aria-label="Zoom controls"><button type="button" id="fitzoomout" aria-label="Zoom out" title="Zoom out">−</button><button type="button" id="fitzoomin" aria-label="Zoom in" title="Zoom in">+</button></div><span>Drag to rotate</span></div>
 <small>The slider tracks a visual reconstruction of material removal. The percentage shows animation progress.</small></div>
-<figure id="fitFallback" hidden><img src="../images/zephyr/coupling-after.webp" alt="Fitting with integrated mounting points"><figcaption>Final fitting geometry</figcaption></figure></div>
+<figure id="fitFallback" hidden><img src="../images/zephyr/coupling-after.webp" alt="Fitting with integrated mounting points" width="1073" height="547" decoding="async" loading="lazy"><figcaption>Final fitting geometry</figcaption></figure></div>
 <h3>From initial volume to printed part</h3>
 <div class="fitsteps">
-<figure><img loading="lazy" src="../images/zephyr/fitting-initial.webp" alt="Solid starting volume in Fusion 360"><figcaption><b>2,624 g</b>Initial volume · PA 12</figcaption></figure>
-<figure><img loading="lazy" src="../images/zephyr/fitting-optimized.webp" alt="Optimized ribs linking the mounting points"><figcaption><b>559 g</b>Iteration 30 · PA 12</figcaption></figure>
-<figure><img loading="lazy" src="../images/zephyr/fitting-printed.webp" alt="Physical PETG fitting in cross section"><figcaption><b>300 g</b>Printed PETG · Two walls, 5% infill</figcaption></figure>
+<figure><img loading="lazy" src="../images/zephyr/fitting-initial.webp" alt="Solid starting volume in Fusion 360" width="608" height="444" decoding="async"><figcaption><b>2,624 g</b>Initial volume · PA 12</figcaption></figure>
+<figure><img loading="lazy" src="../images/zephyr/fitting-optimized.webp" alt="Optimized ribs linking the mounting points" width="600" height="440" decoding="async"><figcaption><b>559 g</b>Iteration 30 · PA 12</figcaption></figure>
+<figure><img loading="lazy" src="../images/zephyr/fitting-printed.webp" alt="Physical PETG fitting in cross section" width="680" height="510" decoding="async"><figcaption><b>300 g</b>Printed PETG · Two walls, 5% infill</figcaption></figure>
 </div>
 <p class="fitnote">The optimization removed 2,065 g from the nylon model. The printed part uses a different material and internal structure, so its strength requires separate verification.</p>
 <details><summary>Design constraints, load case and simulation results</summary>
@@ -123,7 +124,7 @@
 <p>For PA 603-CF, I specified a Z+ build direction, a 45° overhang angle and a minimum thickness of 1 mm.</p>
 <div class="mobile-table-scroll" role="region" aria-label="Simulation results table" tabindex="0"><table><tr><th>Peak von Mises stress</th><td>0.047 MPa</td></tr><tr><th>Maximum displacement</th><td>0.01 mm</td></tr><tr><th>Minimum safety factor for this load case</th><td>549.8</td></tr></table></div></div></div>
 <div class="grid">
-<figure><img alt="Initial ribbed fitting." src="../images/zephyr/coupling-before.webp" loading="lazy"><figcaption>Initial ribbed fitting.</figcaption></figure><figure><img alt="Revised geometry with integrated attachment points." src="../images/zephyr/coupling-after.webp" loading="lazy"><figcaption>Revised geometry with integrated attachment points.</figcaption></figure>
+<figure><img alt="Initial ribbed fitting." src="../images/zephyr/coupling-before.webp" loading="lazy" width="1022" height="646" decoding="async"><figcaption>Initial ribbed fitting.</figcaption></figure><figure><img alt="Revised geometry with integrated attachment points." src="../images/zephyr/coupling-after.webp" loading="lazy" width="1073" height="547" decoding="async"><figcaption>Revised geometry with integrated attachment points.</figcaption></figure>
 </div>
 
 <small>Final engineering report · pp. 51–52</small></details></section>
@@ -141,9 +142,9 @@
 <h2>Assembling ZEPHYR</h2>
 <p>I produced this 22-step assembly film to show how the wing, fuselage, booms and tail come together. The exploded views expose each mechanical interface before the parts move into position.</p>
 </div>
-<figure><video poster="../images/zephyr/assembly-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Aircraft assembly sequence by Roberto Guagnelli." src="../images/zephyr/assembly-steps.mp4"></video><figcaption>Aircraft assembly sequence by Roberto Guagnelli.</figcaption></figure></section><section id="testing"><h2>What the tests demonstrated</h2>
+<figure><video poster="../images/zephyr/assembly-poster.webp" muted loop playsinline preload="none" aria-label="Aircraft assembly sequence by Roberto Guagnelli." data-src="../images/zephyr/assembly-steps.mp4" width="620" height="349"></video><noscript><style>video[data-src],video:has(source[data-src]){display:none!important}</style><video poster="../images/zephyr/assembly-poster.webp" muted loop playsinline preload="none" aria-label="Aircraft assembly sequence by Roberto Guagnelli." src="../images/zephyr/assembly-steps.mp4" width="620" height="349" controls></video></noscript><figcaption>Aircraft assembly sequence by Roberto Guagnelli.</figcaption></figure></section><section id="testing"><h2>What the tests demonstrated</h2>
 <div class="tests">
-<article><figure><video poster="../images/zephyr/bench-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Winch bench test" src="../images/zephyr/bench.mp4"></video><figcaption>Winch bench test</figcaption></figure><p><b>Payload handling.</b> The 30:1 worm-drive winch held a 3 kg load after power was removed. The team demonstrated controlled lowering and manual release. Automatic release remained open.</p></article><article><figure><video poster="../images/zephyr/lift-poster.webp" autoplay muted loop playsinline preload="metadata" aria-label="Vertical lift test" src="../images/zephyr/lift.mp4"></video><figcaption>Vertical lift test</figcaption></figure><p><b>Flight test.</b> The prototype lifted off without achieving stable hover. With 9.6 kgf of combined bench thrust, the estimated thrust-to-weight ratio fell from <b>1.22 unloaded</b> to <b>0.88 with 3 kg</b>. At full payload, the available thrust fell below the aircraft’s weight. Transition and cruise remained unverified.</p></article>
+<article><figure><video poster="../images/zephyr/bench-poster.webp" muted loop playsinline preload="none" aria-label="Winch bench test" data-src="../images/zephyr/bench.mp4" width="315" height="560"></video><noscript><style>video[data-src],video:has(source[data-src]){display:none!important}</style><video poster="../images/zephyr/bench-poster.webp" muted loop playsinline preload="none" aria-label="Winch bench test" src="../images/zephyr/bench.mp4" width="315" height="560" controls></video></noscript><figcaption>Winch bench test</figcaption></figure><p><b>Payload handling.</b> The 30:1 worm-drive winch held a 3 kg load after power was removed. The team demonstrated controlled lowering and manual release. Automatic release remained open.</p></article><article><figure><video poster="../images/zephyr/lift-poster.webp" muted loop playsinline preload="none" aria-label="Vertical lift test" data-src="../images/zephyr/lift.mp4" width="315" height="560"></video><noscript><style>video[data-src],video:has(source[data-src]){display:none!important}</style><video poster="../images/zephyr/lift-poster.webp" muted loop playsinline preload="none" aria-label="Vertical lift test" src="../images/zephyr/lift.mp4" width="315" height="560" controls></video></noscript><figcaption>Vertical lift test</figcaption></figure><p><b>Flight test.</b> The prototype lifted off without achieving stable hover. With 9.6 kgf of combined bench thrust, the estimated thrust-to-weight ratio fell from <b>1.22 unloaded</b> to <b>0.88 with 3 kg</b>. At full payload, the available thrust fell below the aircraft’s weight. Transition and cruise remained unverified.</p></article>
 </div>
 </section><figure id="concentration-class" style="margin:1.5rem auto;text-align:center"><a href="../images/zephyr/concentration-class.webp"><img src="../images/zephyr/concentration-class.webp" width="1280" height="960" loading="lazy" decoding="async" alt="The aeronautical concentration class gathered around two aircraft prototypes in the workshop"></a><figcaption>Our aeronautical concentration class with the aircraft prototypes, 2026.</figcaption></figure>
 <div class="next-project" role="navigation" aria-label="Explore other aircraft" style="flex-wrap:wrap;row-gap:14px">
@@ -152,4 +153,4 @@
 <a href="hyperion.html">Explore Hyperion <svg class="portfolio-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
 <a href="../index.html#projects">All aircraft</a>
 </div></div></main>
-<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer><script defer src="zephyr-cad.js?v=4"></script><script defer src="zephyr-fitting.js?v=3"></script><script src="../video-controls.js?v=20261211-3" defer></script></body></html>
+<footer><div class="container footer-content"><p>© 2026 Roberto Guagnelli</p><p>ZEPHYR · 2026</p></div></footer><script defer src="zephyr-cad.js?v=4"></script><script defer src="zephyr-fitting.js?v=4"></script><script src="../video-controls.js?v=20261211-4" defer></script></body></html>
