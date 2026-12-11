@@ -1,0 +1,40 @@
+name: Update YouTube views
+
+on:
+  schedule:
+    - cron: '23 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: youtube-views
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Fetch official YouTube statistics
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: python3 scripts/update_youtube_views.py
+      - name: Publish snapshot
+        shell: bash
+        run: |
+          if [[ ! -f data/youtube-views.json ]]; then
+            echo "No snapshot yet."
+            exit 0
+          fi
+          git add data/youtube-views.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public YouTube view counts"
+          git pull --rebase origin main
+          git push origin HEAD:main
