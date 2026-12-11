@@ -20,3 +20,18 @@
 .portfolio-video-progress input[type=range]:focus-visible{outline:3px solid #8ec5f4;outline-offset:5px}
 @media(max-width:600px){.portfolio-video-shell>.portfolio-video-toggle{right:9px;bottom:9px;width:38px;height:38px}.portfolio-video-shell>.portfolio-video-progress{left:9px;right:56px;bottom:9px;height:38px;padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.portfolio-video-shell>.portfolio-video-progress{backdrop-filter:none;-webkit-backdrop-filter:none}}
+
+/* Timelines fade in near the controls and disappear after inactivity. */
+.portfolio-video-shell>.portfolio-video-progress {
+  opacity:0;
+  pointer-events:none;
+  transition:opacity .3s ease;
+}
+.portfolio-video-shell.progress-visible>.portfolio-video-progress,
+.portfolio-video-shell>.portfolio-video-progress:has(input:focus-visible) {
+  opacity:1;
+  pointer-events:auto;
+}
+@media(prefers-reduced-motion:reduce){
+  .portfolio-video-shell>.portfolio-video-progress{transition:none}
+}
