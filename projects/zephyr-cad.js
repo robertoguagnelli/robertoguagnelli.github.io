@@ -210,11 +210,12 @@ async function initializeViewer() {
   gl.enable(gl.DEPTH_TEST);
   const loc=name=>gl.getUniformLocation(program,name);
   const u=Object.fromEntries(['ang','scale','target','focusScene','focusStrength','ghost','passMode','separation'].map(k=>[k,loc(k)]));
-  let scene=6,yaw,pitch,elapsed=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,drag=null,tick=0,previous=0;
+  let scene=6,yaw,pitch,zoom=1,elapsed=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,visible=false,drag=null,tick=0,previous=0;
   function reset() {
     yaw=scene===6?3.3:4.71;
     pitch=scene===6?-.44:0;
     elapsed=0;
+    zoom=1;
     request();
   }
   function render(time) {
@@ -237,7 +238,7 @@ async function initializeViewer() {
     gl.uniform1f(u.separation,inside?0:sep);
     gl.uniform2f(u.ang,yaw,pitch);
     const size=inside?Math.min(w*.85,h*1.18)*3.25:Math.min(w*.78,h*1.33)*1.19;
-    gl.uniform2f(u.scale,size/w,size/h);
+    gl.uniform2f(u.scale,size*zoom/w,size*zoom/h);
     gl.uniform3fv(u.target,inside?[0,-.23,.12]:[0,-.17,.05]);
     gl.uniform1i(u.focusScene,scene);
     gl.uniform1f(u.focusStrength,1);
@@ -278,13 +279,25 @@ async function initializeViewer() {
     update();
     request()};
   document.querySelector('#cadreset').onclick=reset;
+  function setZoom(value) {
+    zoom=Math.max(.6,Math.min(3,value));
+    request();
+  }
+  container.querySelector('#cadzoomin')?.addEventListener('click',()=>setZoom(zoom*1.2));
+  container.querySelector('#cadzoomout')?.addEventListener('click',()=>setZoom(zoom/1.2));
+  canvas.addEventListener('wheel',e=>{
+    if(!e.ctrlKey)return;
+    e.preventDefault();
+    setZoom(zoom*Math.exp(-.001*e.deltaY));
+  },{passive:false});
   canvas.onpointerdown=e=> {
     drag=[e.clientX,e.clientY];
     canvas.setPointerCapture(e.pointerId)};
   canvas.onpointermove=e=> {
     if(!drag)return;
-    yaw+=(e.clientX-drag[0])*.012;
-    pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.clientY-drag[1])*.012));
+    // The aircraft shader uses the opposite depth sign from the fitting viewer.
+    yaw+=(e.clientX-drag[0])*.009;
+    pitch=Math.max(-1.55,Math.min(1.55,pitch-(e.clientY-drag[1])*.009));
     drag=[e.clientX,e.clientY];
     request()};
   canvas.onlostpointercapture=()=>drag=null;
@@ -292,7 +305,7 @@ async function initializeViewer() {
     if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return;
     e.preventDefault();
     yaw+=(e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0)*.12;
-    pitch=Math.max(-1.5,Math.min(1.5,pitch+(e.key==='ArrowUp'?-.12:e.key==='ArrowDown'?.12:0)));
+    pitch=Math.max(-1.55,Math.min(1.55,pitch+(e.key==='ArrowUp'?.12:e.key==='ArrowDown'?-.12:0)));
     request()};
   new ResizeObserver(request).observe(canvas);
   new IntersectionObserver(([entry])=> {
