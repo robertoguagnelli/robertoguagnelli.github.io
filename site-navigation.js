@@ -54,7 +54,7 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
   reset();
 })();
 
-/* Shared scrollspy: original desktop index and one mobile-only strip. */
+/* Shared scrollspy: one original in-flow index at every viewport size. */
 (() => {
   const header=document.querySelector('body > .site-header');
   const nav=document.querySelector('main nav[aria-label="Project sections"],main nav[aria-label="On this page"]');
@@ -66,31 +66,20 @@ document.querySelectorAll('[data-cv-download]').forEach(function (link) {
     return target?{link,target}:null;
   }).filter(Boolean);
   if(!items.length)return;
-  const strip=document.createElement('nav');
-  strip.className='mobile-project-index';
-  strip.setAttribute('aria-label','Mobile project sections');
-  items.forEach(item=>{
-    const link=document.createElement('a');
-    link.href=item.link.getAttribute('href');
-    link.textContent=item.link.textContent.trim();
-    item.mobileLink=link;
-    strip.appendChild(link);
-  });
-  header.appendChild(strip);
   const reveal=item=>{
-    if(!item || desktop.matches || !strip.clientWidth)return;
-    const rect=item.mobileLink.getBoundingClientRect(),bounds=strip.getBoundingClientRect();
+    if(!item || desktop.matches || !nav.clientWidth)return;
+    const rect=item.link.getBoundingClientRect(),bounds=nav.getBoundingClientRect();
     // Scroll only the horizontal index, never the page.
-    if(rect.left<bounds.left+10)strip.scrollLeft+=rect.left-bounds.left-10;
-    else if(rect.right>bounds.right-10)strip.scrollLeft+=rect.right-bounds.right+10;
+    if(rect.left<bounds.left+10)nav.scrollLeft+=rect.left-bounds.left-10;
+    else if(rect.right>bounds.right-10)nav.scrollLeft+=rect.right-bounds.right+10;
   };
   items.forEach(item=>item.target.classList.add('project-scroll-target'));
   let active=null,queued=false;
   const mark=item=>{
     if(active===item)return;
-    if(active){active.link.removeAttribute('aria-current');active.mobileLink.removeAttribute('aria-current');}
+    if(active)active.link.removeAttribute('aria-current');
     active=item;
-    if(active){active.link.setAttribute('aria-current','location');active.mobileLink.setAttribute('aria-current','location');reveal(active);}
+    if(active){active.link.setAttribute('aria-current','location');reveal(active);}
   };
   const measure=()=>{
     root.style.setProperty('--project-header-height',header.getBoundingClientRect().height+'px');
