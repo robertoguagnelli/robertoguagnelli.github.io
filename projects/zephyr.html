@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<html lang="en" class="aircraft-sticky-nav"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ZEPHYR | VTOL Aircraft Integration | Roberto Guagnelli</title>
 <meta name="description" content="Designing and assembling a modular VTOL airframe, from component layout to the first lift-off.">
 <link rel="stylesheet" href="../style.css"><link rel="stylesheet" href="../portfolio-refinement.css"><link rel="stylesheet" href="zephyr-case.css?v=3">
@@ -14,7 +14,7 @@
 #fitting .fitcontrols { flex-wrap:wrap; }
 @media(pointer:coarse) { .cadbox .viewer-zoom button, #fitting .viewer-zoom button { min-width:44px; min-height:44px; } }
 </style>
-</head>
+<link rel="stylesheet" href="aircraft-sticky-nav.css?v=1"><script defer src="aircraft-sticky-nav.js?v=1"></script></head>
 <body class="case-page"><a class="skip-link" href="#main">Skip to content</a>
 <header class="site-header">
 <div class="container nav-container">
@@ -47,8 +47,8 @@
 <div><strong>4</strong><span>Lift motors</span></div>
 <div><strong>1</strong><span>Cruise propeller</span></div>
 </div>
-<nav class="case-nav" aria-label="Project sections"><a href="#airframe">Configuration</a><a href="#stability">Stability</a><a href="#structure">Mechanical design</a><a href="#fitting">Wing–boom fitting</a><a href="#control">Controls</a><a href="#build">Assembly</a><a href="#testing">Testing</a></nav>
 </div>
+<nav class="container case-nav" aria-label="Project sections"><a href="#airframe">Configuration</a><a href="#stability">Stability</a><a href="#structure">Mechanical design</a><a href="#fitting">Wing–boom fitting</a><a href="#control">Controls</a><a href="#build">Assembly</a><a href="#testing">Testing</a></nav>
 <div class="container zephyr"><section id="airframe"><div>
 <h2>One configuration for three phases of flight</h2>
 <p>I designed a 2 m NACA 4412 wing with a constant-chord center section to attach the fuselage and twin booms. The outer panels taper from 444 to 200 mm. The booms carry the lift motors and connect the wing to the required A-tail. During delivery, the rotors must support the aircraft and its suspended payload.</p>
