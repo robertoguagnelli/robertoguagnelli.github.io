@@ -1,0 +1,51 @@
+/* Shared readable type scale. Load after all case-specific styles. */
+:root{--type-body:16px;--type-secondary:14px;--type-label:12px}
+html body{font-size:var(--type-body);line-height:1.65}
+
+/* Main reading text. Keep display headings, introductory leads and equations distinct. */
+html body main p:not(:is(.eyebrow,.case-discipline,.role,.status,.project-meta,.caption,.case-evidence,.career-context,.ls-thread,.ls-label,.ls-note,.fd-equation,.fd-state,.cfd-note,.small-note,.bic-source,.ex-source,.ex-label,.world-carousel-hint,.intro-role,.digital-lead,.cfd-lead,.cfd-body-lead,.about-lead)),
+html body main :is(.case-section,.study-section,.bic-section,.ex-section,.ls-body,.cfd-section,.digital-section,.zephyr) li,
+html body .home-page .experience-lead{font-size:var(--type-body)!important;line-height:1.6}
+
+/* Supporting descriptions and source notes, including nested caption copy. */
+html body :is(figcaption,caption,small,.caption,.case-evidence,.career-context,.hero-footnote,.ls-note,.ls-thread,.ls-trades,.ls-flow,.cfd-note,.small-note,.bic-source,.ex-source,.study-workflow,.study-ownership,.scope-note,.world-carousel-hint,.bloodborne-media-description,.fd-legend,.footer-content,.profile-facts,.case-overview,.study-deck,.pending-copy,.ls-cg footer,.ls-source,.fd-routing,.fd-states,.cadtools,.fitnote,.fitrow,.fd-test-summary,.ex-chart,.ex-close,.study-limits,.ex-events,.ex-chain,.ex-limits,.video-view-sources),
+html body :is(figcaption,caption,.scope-note,.video-card-copy,.video-project-group,.study-evidence-grid,.study-figure,.study-videos,.bic-credits,.presentation-source,.ls-source,.fd-routing,.ex-chart,.ex-close,.contact-section,.field-note,.reach-details,.section-heading,.selected-copy,.mechanical-case,.employer-heading,.digital-heading,.bloodborne-media-heading) p:not(:is(.eyebrow,.case-discipline,.role,.status,.project-meta)),
+html body .home-page .selected-copy .case-evidence,
+html body .home-page .career-expanded .career-context,
+html body :is(.video-card-copy h4,.video-card-copy a,.video-external-link,.press-list a>span,.world-carousel-slide figcaption,.source-links a,.profile-facts>div,.career-role-heading span,.career-employer p,.portrait-frame figcaption,.ls-analysis summary span,.ls-cg>p,.ls-cg small,.ls-numbers small,.ls-score>p:last-child,.study-note p,.ex-figure figcaption a,.bic-figure figcaption a,.digital-home-copy .digital-views-date),
+html body .video-library-columns .video-card-copy :is(h4,p,a),
+html body .case-page .case-section :is(.caption,.note p){font-size:var(--type-secondary)!important;line-height:1.5}
+
+/* Compact metadata stays readable, with a 12px minimum. */
+html body :is(.eyebrow,.status,.study-number,.case-discipline,.project-meta,.year,.role,.media-kind,.media-label,.ls-label,.ex-label,.cfd-step,.world-carousel-project,.world-carousel-count,.world-carousel-scrubber label,.workflow-grid article>span,.state-list li:before,.ex-reconstruction li:last-child:before,.recruiter-facts dt,.project-cover>small,.content-placeholder>span,.media-placeholder span,.media-placeholder small,.more-studies>summary>span:first-child,.latias-principles strong,.latias-process span,.study-decisions p strong),
+html body :is(.case-section,.zephyr,.ls-hero,.digital-section,.home-page) :is(.eyebrow,.case-discipline),
+html body .home-page .mechanical-case .case-discipline{font-size:var(--type-label)!important;line-height:1.45}
+
+html body :is(.proof-grid span,.card-metrics span,.metrics span,.ls-metrics span,.ls-numbers span,.digital-proof span,.digital-proof small,.digital-home-facts span,.digital-home-facts a,.study-highlights span,.latias-results span,.bic-metrics span,.ex-metrics span,.ex-findings span,.ex-hardness div>span,.bloodborne-highlights span,.state-list span,.card-footer,.hero-location,.ls-test-tags strong,.ls-cg>div>span,.zephyr .k){font-size:var(--type-secondary)!important;line-height:1.45}
+html body :is(.tags span,.digital-tags span,.cfd-tags span,.project-tags,.analysis-topics,.cfd-legend,.cfd-plots .cfd-legend){font-size:var(--type-label)!important;line-height:1.45}
+html body :is(summary,.back-link,.inline-link,.next-project,.analysis-return,.return-link,.text-link,.contact-link,.dialog-close,.video-view-sources li,.case-nav a,.ls-nav a,.bic-nav a,.ex-nav a,.digital-nav a){font-size:var(--type-secondary)!important}
+html body :is(table,th,td){font-size:var(--type-secondary);line-height:1.5}
+
+/* Text can wrap inside narrow cards and grids, without changing media aspect ratios. */
+html body :is(main p,main li,figcaption,caption,main h3,main h4,main dt,main dd,.case-discipline,.metrics span,.digital-proof span,.ls-metrics span,.video-card-copy,.footer-content){overflow-wrap:anywhere;min-width:0}
+html body :is(.selected-copy,.mechanical-case,.experience-card,.video-card-copy,.fd-model>div,.ls-cg>div,.world-carousel-slide figcaption>* ,.profile-facts dd){min-width:0}
+html body :is(.tags,.digital-tags,.cfd-tags,.card-footer,.fd-legend){flex-wrap:wrap}
+html body .card-footer>span:last-child{white-space:normal}
+html body :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll){max-width:100%;overflow-x:auto}
+
+/* Preserve the unified navigation's layout; prevent overflow at very narrow widths. */
+@media(max-width:720px){
+ html body > header.site-header nav[aria-label="Main navigation"]{min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none}
+ html body > header.site-header nav[aria-label="Main navigation"] a{font-size:12px!important;flex:0 0 auto}
+ html body > header.site-header nav[aria-label="Main navigation"]::-webkit-scrollbar{display:none}
+ html body .home-page :is(.selected-copy,.mechanical-case) p{line-height:1.5}
+ html body :is(.home-page .selected-copy,.home-page .mechanical-case){min-width:0}
+ html body .world-carousel-scrubber label{white-space:normal}
+}
+@media(max-width:360px){
+ html body > header.site-header > .nav-container{width:calc(100% - 24px)}
+ html body > header.site-header nav[aria-label="Main navigation"]{gap:7px}
+ html body > header.site-header nav[aria-label="Main navigation"] .nav-cv{padding-inline:7px}
+ html body .video-library-columns .project-video-card{grid-template-columns:92px minmax(0,1fr)}
+ html body .video-library-columns .video-launch{width:92px;height:auto}
+}
