@@ -1,3 +1,4 @@
+.mobile-table-scroll{display:contents}
 /* Responsive overflow fixes: constrain content, not the viewport.
    Intentional horizontal scrolling stays inside tables, diagrams and galleries. */
 @media(max-width:720px){
@@ -41,8 +42,9 @@
  body.latias-study main .fd-legend{flex-wrap:wrap;gap:10px}
  body.latias-study main .fd-concept{max-width:100%;overflow-x:auto}
  /* Engineering tables: preserve all columns in a local scroll area. */
+ html body main .mobile-table-scroll{display:block;width:100%}
  html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll){min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
- html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll) table{max-width:none;min-width:100%;width:max-content}
+ html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll) table{max-width:none;min-width:100%;width:100%}
  html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll) :is(th,td){white-space:normal;max-width:240px;overflow-wrap:anywhere}
  html body main :is(.study-table,.bic-table,.ex-table,.table-wrap,.table-scroll,.mobile-table-scroll):focus-visible{outline:2px solid #448bd0;outline-offset:2px}
  /* Keep gallery overflow local and intentional. */
