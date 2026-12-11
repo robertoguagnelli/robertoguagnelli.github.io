@@ -1,5 +1,6 @@
 /* Native dialog: keyboard focus is trapped and restored by the browser. */
 (() => {
+  if (document.querySelector('.portfolio-media-dialog')) return;
   const dialog = document.querySelector('.image-dialog');
   if (!dialog || typeof dialog.showModal !== 'function') return;
   const image = dialog.querySelector('img');
@@ -63,7 +64,7 @@
       if (!track || !range || !previousButton || !nextButton || !current || !total) return;
     
       const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-      const imageDialog = document.querySelector('.image-dialog');
+      const imageDialog = document.querySelector('.portfolio-media-dialog') || document.querySelector('.image-dialog');
       const speed = 105; // Pixels per second; continuous movement with small subpixel frame advances.
       const idleDelay = 5000; // Resume five seconds after the last manual interaction.
       let originals = [];
