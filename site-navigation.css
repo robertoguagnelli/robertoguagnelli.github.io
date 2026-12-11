@@ -38,14 +38,13 @@ html body > header.site-header nav .nav-linkedin{white-space:nowrap;color:#d4e0e
  html.mobile-case-navigation body > header.site-header .logo{transition:none}
 }
 
-/* Mobile: one line of global links, no secondary project navigation. */
+/* Mobile: single-row global navigation and one compact project index. */
 @media(max-width:720px){
  html body > header.site-header > .nav-container{width:calc(100% - 24px);max-width:none;min-width:0;flex-wrap:nowrap!important}
  html body > header.site-header > .nav-container > nav[aria-label="Main navigation"]{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;width:100%;min-width:0;max-width:100%;align-items:center;justify-content:space-between;gap:clamp(3px,1vw,10px)!important;overflow-x:auto;scrollbar-width:none}
  html body > header.site-header > .nav-container > nav[aria-label="Main navigation"]::-webkit-scrollbar{display:none}
  html body > header.site-header > .nav-container > nav[aria-label="Main navigation"] > a{flex:0 0 auto;white-space:nowrap!important;font-size:clamp(10px,3.05vw,12px)!important;letter-spacing:-.015em;padding:5px 0!important}
  html body > header.site-header > .nav-container > nav[aria-label="Main navigation"] > a.nav-cv{padding:3px 6px!important}
- html body > header.site-header .mobile-project-index,
  html body main nav[aria-label="Project sections"],
  html body main nav[aria-label="On this page"],
  html body main .mobile-index-original{display:none!important}
@@ -75,3 +74,23 @@ html.anchor-navigation{scroll-padding-top:calc(var(--anchor-header-height,65px) 
 html.anchor-navigation body main[id],
 html.anchor-navigation body main [id]{scroll-margin-top:0!important}
 html.anchor-navigation.anchor-instant{scroll-behavior:auto!important}
+
+/* Mobile project index lives inside the sticky header, so its height follows the blue menu. */
+html body > header.site-header > nav.mobile-project-index{display:none!important}
+@media(max-width:720px){
+ html.mobile-case-navigation body > header.site-header > nav.mobile-project-index{
+  box-sizing:border-box;display:flex!important;flex-direction:row;flex-wrap:nowrap;justify-content:flex-start;align-items:center;
+  width:100%;max-width:100%;min-width:0;gap:6px;padding:3px 12px 4px;
+  background:#fff;border-top:1px solid #d9e1e8;border-bottom:1px solid #cedae3;
+  overflow-x:auto;overflow-y:hidden;overscroll-behavior-inline:contain;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:#b8c9d8 transparent;
+ }
+ html.mobile-case-navigation body > header.site-header > nav.mobile-project-index > a{
+  display:block;flex:0 0 auto;white-space:nowrap;min-width:0;max-width:none;
+  padding:8px 10px;color:#245a89;font-size:12px;line-height:1.4;font-weight:500;
+  text-decoration:none;border-radius:3px 3px 0 0;box-shadow:inset 0 -2px 0 transparent;
+ }
+ html.mobile-case-navigation body > header.site-header > nav.mobile-project-index > a:hover{color:#081a2f;text-decoration:none}
+ html.mobile-case-navigation body > header.site-header > nav.mobile-project-index > a[aria-current="location"]{color:#081a2f;background:#edf4fa;box-shadow:inset 0 -2px 0 #245a89}
+ html.mobile-case-navigation body > header.site-header > nav.mobile-project-index > a:focus-visible{outline:2px solid #448bd0;outline-offset:-2px}
+}
