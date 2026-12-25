@@ -1,0 +1,51 @@
+/* Homepage introduction, supporting photos and aircraft fact sheets.
+   Loaded last. Navigation, video, viewer and 3D components are not styled here. */
+.home-page .home-hero h1{max-width:14ch}
+.home-page .intro-role{max-width:56ch}
+.home-page .intro-role a{color:#fff;text-decoration:underline;text-decoration-color:#647f98;text-underline-offset:4px}
+.home-page .hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0;padding:0;color:#9dc5ec;font-size:1rem;line-height:1.5}
+.home-page .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:26px}
+.home-page .hero-actions .button{gap:14px;min-height:44px}
+.home-page .hero-actions .button-outline{background:transparent;color:#fff;border-color:#7891a9}
+.home-page .hero-actions .button-outline:hover{background:#102a46}
+.home-page .portrait-frame .portrait{aspect-ratio:4/5;object-fit:cover;object-position:100% 78%;max-height:none}
+.home-page .portrait-frame figcaption{padding-top:10px}
+@media(min-width:721px){
+ .home-page .profile-hero{grid-template-columns:minmax(0,1.6fr) minmax(240px,1fr)}
+ .home-page .portrait-frame{width:min(340px,100%)}
+}
+@media(max-width:720px){
+ .home-page .home-hero h1{max-width:none}
+ .home-page .portrait-frame{width:min(340px,100%)}
+}
+
+/* Interactive 3D keeps its full-width row with a smaller preview. */
+@media(min-width:721px){
+ .home-page .mechanical-case#interactive-3d{grid-template-columns:34% minmax(0,1fr);grid-template-rows:1fr auto 1fr}
+ .home-page .mechanical-case#interactive-3d .mechanical-image{aspect-ratio:1057/719}
+}
+@media(max-width:720px){
+ .home-page .mechanical-case#interactive-3d .mechanical-image img{aspect-ratio:1057/719}
+}
+
+/* About: show the whole team photo at every width. */
+@media(min-width:721px){.home-page .profile-grid{grid-template-columns:minmax(0,1fr) minmax(260px,380px);gap:48px}}
+@media(max-width:720px){
+ .home-page .personal-photo{display:block;max-width:none}
+ .home-page .personal-photo img{aspect-ratio:4/3;object-fit:cover;object-position:center;clip-path:none}
+ .home-page .personal-photo figcaption{margin-top:8px}
+}
+
+/* Aircraft pages: cover beside the title, plus role, tools and status. */
+.case-facts{margin:18px 0 0;display:grid;gap:7px;font-size:14px;line-height:1.5}
+.case-facts>div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px}
+.case-facts dt{color:#9dc5ec}
+.case-facts dd{margin:0;color:#e1edf7}
+body.project-case main .case-cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+body.project-case main .case-cover .aircraft-overview{margin:0}
+body.project-case main .case-cover .aircraft-overview img{display:block;width:100%;height:auto;max-height:none!important;object-fit:contain}
+body.project-case main .case-photos{display:grid;grid-template-columns:var(--photo-cols);gap:18px;max-width:760px;margin-top:22px}
+body.project-case main .case-photos figure{margin:0;max-width:none}
+body.project-case main .case-photos img{display:block;width:100%;height:auto;max-height:none!important}
+@media(max-width:850px){body.project-case main .case-cover{grid-template-columns:minmax(0,1fr);gap:20px}}
+body.project-case main .ls-title .case-facts{margin-bottom:14px}
