@@ -1,6 +1,6 @@
 /* Homepage introduction, supporting photos and aircraft fact sheets.
    Loaded last. Navigation, video, viewer and 3D components are not styled here. */
-.home-page .home-hero h1{max-width:14ch}
+.home-page .home-hero h1{max-width:none}
 .home-page .intro-role{max-width:56ch}
 .home-page .intro-role a{color:#fff;text-decoration:underline;text-decoration-color:#647f98;text-underline-offset:4px}
 .home-page .hero-facts{list-style:none;display:flex;flex-wrap:wrap;gap:6px 22px;margin:20px 0 0;padding:0;color:#9dc5ec;font-size:1rem;line-height:1.5}
